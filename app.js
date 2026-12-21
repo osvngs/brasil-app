@@ -5,7 +5,7 @@ const key='brasil-trip-v1';
 let state={...defaults,...JSON.parse(localStorage.getItem(key)||'{}')},editing=null;
 const categories=['Alimentación','Transporte','Supermercado','Playa','Entretenimiento','Compras','Otros'];
 const quick=[5,10,20,50,100,200];
-const sections={home:['Inicio','⌂'],converter:['Conversor','⇄'],expenses:['Gastos','▤'],guide:['Guía','◎'],phrases:['Frases','❝']};
+const sections={home:['Inicio','⌂'],converter:['Conversor','⇄'],expenses:['Gastos','▤'],guide:['Guía','◎'],phrases:['Frases','❝'],translator:['Traductor','文']};
 const fmt=(v,n=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:n,maximumFractionDigits:n});
 const clp=v=>'$'+fmt(v)+' CLP',brl=v=>'R$ '+fmt(v,2);
 const rate=()=>state.source==='prex'?state.prex:state.market;
