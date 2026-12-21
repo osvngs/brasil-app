@@ -4,7 +4,7 @@ const pronunciar=(()=>{
 const V='aeiouáéíóúâêôãõàü';
 const isV=c=>!!c&&V.includes(c);
 const atonas=new Set(['o','os','do','dos','no','nos','de','que','me','te','se','e','lhe']);
-const especiales={'táxi':'TAC-si','wi-fi':'UAI-fai','muito':'MUIN-tu','muita':'MUIN-ta','check-in':'che-QUIN','shopping':'SHO-pin','pix':'PIKS'};
+const especiales={'é':'E','táxi':'TAC-si','wi-fi':'UAI-fai','muito':'MUIN-tu','muita':'MUIN-ta','check-in':'che-QUIN','shopping':'SHO-pin','pix':'PIKS'};
 function nucleos(w){
 const out=[];
 for(let i=0;i<w.length;i++){
