@@ -29,9 +29,11 @@ if(loading||(!force&&data&&Date.now()-at<1800000))return;
 loading=true;$('beachStatus').textContent='Actualizando…';
 const where='latitude='+playas.map(p=>p[1])+'&longitude='+playas.map(p=>p[2])+'&timezone=America%2FSao_Paulo&current=';
 try{
-const [sea,air]=await Promise.all([get('https://marine-api.open-meteo.com/v1/marine?'+where+'wave_height,sea_surface_temperature'),get('https://api.open-meteo.com/v1/forecast?'+where+'temperature_2m,wind_speed_10m,uv_index')]);
-data=sea.map((s,i)=>({sea:s,air:air[i]}));at=Date.now();
-$('beachStatus').textContent='Consultado a las '+new Date(at).toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'})+'.';
+const results=await Promise.allSettled([get('https://marine-api.open-meteo.com/v1/marine?'+where+'wave_height,sea_surface_temperature'),get('https://api.open-meteo.com/v1/forecast?'+where+'temperature_2m,wind_speed_10m,uv_index')]);
+const [sea,air]=results.map(r=>r.status==='fulfilled'?r.value:null);
+if(!sea&&!air)throw Error();
+data=playas.map((p,i)=>({sea:sea?.[i]||{},air:air?.[i]||{}}));at=Date.now();
+$('beachStatus').textContent='Consultado a las '+new Date(at).toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'})+'.'+(!sea?' Faltan los datos del mar.':!air?' Faltan los datos del clima.':'');
 }catch{
 $('beachStatus').textContent=data?'No se pudo actualizar. Ves los últimos datos consultados a las '+new Date(at).toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'})+'.':'No se pudieron cargar las condiciones. Revisa tu internet.';
 }
