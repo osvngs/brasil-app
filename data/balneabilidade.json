@@ -1,0 +1,601 @@
+{
+"fuente": "https://balneabilidade.ima.sc.gov.br/relatorio/mapa",
+"consultado": "2026-12-21T18:46+00:00",
+"pontos": [
+{
+"PONTO_NOME": "Ponto 95",
+"BALNEARIO": "Beira-Mar Norte",
+"LOCALIZACAO": "Em frente à Rua Altamiro Guimarães, ao lado das quadras de esporte",
+"CONDICAO": "IMPRÓPRIO",
+"ULTIMA_COLETA": "2026-12-14"
+},
+{
+"PONTO_NOME": "Ponto 11",
+"BALNEARIO": "Beira-Mar Norte",
+"LOCALIZACAO": "Avenida Jornalista Rubéns de Arruda Ramos, n°5197, próximo ao bolsão da CASAN",
+"CONDICAO": "IMPRÓPRIO",
+"ULTIMA_COLETA": "2026-12-14"
+},
+{
+"PONTO_NOME": "Ponto 41",
+"BALNEARIO": "Lagoa da Conceição",
+"LOCALIZACAO": "Rua Laurindo Januário da Silveira, n°2469, ao lado do Posto de Guarda-Vidas",
+"CONDICAO": "IMPRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 39",
+"BALNEARIO": "Lagoa da Conceição",
+"LOCALIZACAO": "Final da Avenida das Rendeiras, ao lado do último trapiche",
+"CONDICAO": "IMPRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 37",
+"BALNEARIO": "Lagoa da Conceição",
+"LOCALIZACAO": "Avenida das Rendeiras, em frente à servidão Pedro Manoel Fernandes",
+"CONDICAO": "IMPRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 97",
+"BALNEARIO": "Lagoa da Conceição",
+"LOCALIZACAO": "Em frente à Servidão das Cicas",
+"CONDICAO": "IMPRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 69",
+"BALNEARIO": "Praia Brava",
+"LOCALIZACAO": "Rua Léa Castro Ramos, n°484, na foz do rio",
+"CONDICAO": "IMPRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 64",
+"BALNEARIO": "Praia da Armação  do Pântano do Sul",
+"LOCALIZACAO": "Em frente à Avenida Antônio Borges dos Santos, n°792, Foz do Rio Sangradouro",
+"CONDICAO": "IMPRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 49",
+"BALNEARIO": "Praia da Base Aérea",
+"LOCALIZACAO": "Avenida Santos Dumont (Base Aérea), ao lado do trapiche",
+"CONDICAO": "IMPRÓPRIO",
+"ULTIMA_COLETA": "2026-12-14"
+},
+{
+"PONTO_NOME": "Ponto 63",
+"BALNEARIO": "Praia da Caiacangaçú",
+"LOCALIZACAO": "Em frente à servidão Recanto dos Amigos, n°119",
+"CONDICAO": "IMPRÓPRIO",
+"ULTIMA_COLETA": "2026-12-14"
+},
+{
+"PONTO_NOME": "Ponto 04",
+"BALNEARIO": "Praia da Saudade",
+"LOCALIZACAO": "Rua Desembargador Pedro Silva, n°1768, em frente à Rua Pascoal Simone",
+"CONDICAO": "IMPRÓPRIO",
+"ULTIMA_COLETA": "2026-12-14"
+},
+{
+"PONTO_NOME": "Ponto 48",
+"BALNEARIO": "Praia da Tapera",
+"LOCALIZACAO": "Rua da Praia, n°356",
+"CONDICAO": "IMPRÓPRIO",
+"ULTIMA_COLETA": "2026-12-14"
+},
+{
+"PONTO_NOME": "Ponto 07",
+"BALNEARIO": "Praia das Palmeiras",
+"LOCALIZACAO": "Rua das Palmeiras, no meio da praia",
+"CONDICAO": "IMPRÓPRIO",
+"ULTIMA_COLETA": "2026-12-14"
+},
+{
+"PONTO_NOME": "Ponto 02",
+"BALNEARIO": "Praia do Balneário",
+"LOCALIZACAO": "Em frente à Rua José Cândido da Silva",
+"CONDICAO": "IMPRÓPRIO",
+"ULTIMA_COLETA": "2026-12-14"
+},
+{
+"PONTO_NOME": "Ponto 08",
+"BALNEARIO": "Praia do Bom Abrigo",
+"LOCALIZACAO": "Em frente à Rua Theófilo Almeida",
+"CONDICAO": "IMPRÓPRIO",
+"ULTIMA_COLETA": "2026-12-14"
+},
+{
+"PONTO_NOME": "Ponto 10",
+"BALNEARIO": "Praia do Cacupé",
+"LOCALIZACAO": "Estrada Haroldo Soares Glavan, n°1700, à esquerda do trapiche",
+"CONDICAO": "IMPRÓPRIO",
+"ULTIMA_COLETA": "2026-12-14"
+},
+{
+"PONTO_NOME": "Ponto 01",
+"BALNEARIO": "Praia do Jardim Atlântico",
+"LOCALIZACAO": "Em frente à Rua Elesbão Pinto da Luz",
+"CONDICAO": "IMPRÓPRIO",
+"ULTIMA_COLETA": "2026-12-14"
+},
+{
+"PONTO_NOME": "Ponto 52",
+"BALNEARIO": "Praia do José Mendes",
+"LOCALIZACAO": "Rua José Maria da Luz, n°259",
+"CONDICAO": "IMPRÓPRIO",
+"ULTIMA_COLETA": "2026-12-14"
+},
+{
+"PONTO_NOME": "Ponto 03",
+"BALNEARIO": "Praia do Matadouro",
+"LOCALIZACAO": "Em frente à Rua Belmira Isabel Martins",
+"CONDICAO": "IMPRÓPRIO",
+"ULTIMA_COLETA": "2026-12-14"
+},
+{
+"PONTO_NOME": "Ponto 05",
+"BALNEARIO": "Praia do Meio",
+"LOCALIZACAO": "Rua Desembargador Pedro Silva, n°702",
+"CONDICAO": "IMPRÓPRIO",
+"ULTIMA_COLETA": "2026-12-14"
+},
+{
+"PONTO_NOME": "Ponto 98",
+"BALNEARIO": "Praia dos Ingleses",
+"LOCALIZACAO": "Rua das Gaivotas, n°1380, na foz do Rio Capivari",
+"CONDICAO": "IMPRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 94",
+"BALNEARIO": "Beira-Mar Norte",
+"LOCALIZACAO": "Em frente à Praça Esteves Júnior",
+"CONDICAO": "SUSPENSO",
+"ULTIMA_COLETA": "2026-10-19"
+},
+{
+"PONTO_NOME": "Ponto 96",
+"BALNEARIO": "Lagoa da Conceição",
+"LOCALIZACAO": "Rua Orlando Carioni, n°130",
+"CONDICAO": "SUSPENSO",
+"ULTIMA_COLETA": "2026-05-26"
+},
+{
+"PONTO_NOME": "Ponto 72",
+"BALNEARIO": "Lagoa da Conceição",
+"LOCALIZACAO": "Em frente à Rua Canto da Amizade",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 61",
+"BALNEARIO": "Lagoa da Conceição",
+"LOCALIZACAO": "Avenida das Rendeiras, próximo a rua Pôrto Seguro, n°1480",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 43",
+"BALNEARIO": "Lagoa da Conceição",
+"LOCALIZACAO": "Em frente à Rua Vereador Osni Ortiga",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 38",
+"BALNEARIO": "Lagoa da Conceição",
+"LOCALIZACAO": "Rua Senador Ivo D'Aquino, próximo ao Terminal Lacustre Professora Ruth Bastos de Oliveira",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 74",
+"BALNEARIO": "Lagoa do Peri",
+"LOCALIZACAO": "Rodovia Francisco Thomaz dos Santos, SC-406, n°3512, em frente à sede do Parque",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 24",
+"BALNEARIO": "Praia Brava",
+"LOCALIZACAO": "Rua Léa Castro Ramos, n°484, canto sul",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 79",
+"BALNEARIO": "Praia Brava",
+"LOCALIZACAO": "Em frente à Avenida Tom Traugott Wildi, próximo da rotatória",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 25",
+"BALNEARIO": "Praia Brava",
+"LOCALIZACAO": "Em frente à Rua Sinésio Duarte, n°192, ao lado do Posto de Guarda-Vidas",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 44",
+"BALNEARIO": "Praia da Armação do Pântano do Sul",
+"LOCALIZACAO": "Avenida Antônio Borges dos Santos,  n°1772, em frente à Igreja",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 92",
+"BALNEARIO": "Praia da Armação do Pântano do Sul",
+"LOCALIZACAO": "Rodovia Francisco Thomaz dos Santos, SC-406, n°3512, no mar",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 32",
+"BALNEARIO": "Praia da Barra da Lagoa",
+"LOCALIZACAO": "Rua Amaro Coelho, n°225, à esquerda do Farol da Barra",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 88",
+"BALNEARIO": "Praia da Barra da Lagoa",
+"LOCALIZACAO": "Rua Aconchego do Mar, ao lado do Posto de Guarda-Vidas",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 80",
+"BALNEARIO": "Praia da Cachoeira do Bom Jesus",
+"LOCALIZACAO": "Em frente à Rua Deputado Otacílio Costa, n°280",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 84",
+"BALNEARIO": "Praia da Daniela",
+"LOCALIZACAO": "Em frente à Rua das Hortências",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 16",
+"BALNEARIO": "Praia da Daniela",
+"LOCALIZACAO": "Em frente à Rua dos Cactos",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 33",
+"BALNEARIO": "Praia da Joaquina",
+"LOCALIZACAO": "Em frente à Avenida Prefeito Acácio Garibaldi São Thiago, n°1416, ao lado do Posto de Guarda-Vidas",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 86",
+"BALNEARIO": "Praia da Lagoinha do Norte",
+"LOCALIZACAO": "Estrada Jornalista Jaime Arruda Ramos, n°1850",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 26",
+"BALNEARIO": "Praia da Lagoinha do Norte",
+"LOCALIZACAO": "Estrada Jornalista Jaime de Arruda Ramos, n°416, à esquerda da saída da lagoa",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 65",
+"BALNEARIO": "Praia da Solidão",
+"LOCALIZACAO": "Rua Inério Joaquim da Silva, n°1082, à esquerda da foz do rio",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 68",
+"BALNEARIO": "Praia de Canajurê",
+"LOCALIZACAO": "Em frente à Servidão Waldemar Medeiros, n°51",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 81",
+"BALNEARIO": "Praia de Canasvieiras",
+"LOCALIZACAO": "Em frente à Rua Afonso Cardoso da Veiga",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 82",
+"BALNEARIO": "Praia de Canasvieiras",
+"LOCALIZACAO": "Em frente à Rua José Daux",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 59",
+"BALNEARIO": "Praia de Canasvieiras",
+"LOCALIZACAO": "Em frente à Rua Acary Margarida",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 60",
+"BALNEARIO": "Praia de Canasvieiras",
+"LOCALIZACAO": "Em frente à Rua Conselheiro Cláudio de Vicenzi",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 22",
+"BALNEARIO": "Praia de Canasvieiras",
+"LOCALIZACAO": "Em frente à Rua Antônio Heil, à esquerda do trapiche",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 55",
+"BALNEARIO": "Praia de Canasvieiras",
+"LOCALIZACAO": "Em frente à Rua Heitor Bittencourt",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 20",
+"BALNEARIO": "Praia de Canasvieiras",
+"LOCALIZACAO": "Em frente à Rua das Flores, n°618",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 21",
+"BALNEARIO": "Praia de Canasvieiras",
+"LOCALIZACAO": "Em frente à Avenida das Nações, acesso à praia",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 54",
+"BALNEARIO": "Praia de Jurerê",
+"LOCALIZACAO": "Em frente à Rua Luiz Rampa",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 18",
+"BALNEARIO": "Praia de Jurerê",
+"LOCALIZACAO": "Em frente à Rua das Moreias",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 19",
+"BALNEARIO": "Praia de Jurerê",
+"LOCALIZACAO": "Em frente à Rodovia Jornalista Maurício Sirotski Sobrinho, n°721",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 76",
+"BALNEARIO": "Praia de Jurerê",
+"LOCALIZACAO": "Em frente à Avenida dos Búzios",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 53",
+"BALNEARIO": "Praia de Jurerê Internacional",
+"LOCALIZACAO": "Em frente à Rua do Salmão, próximo das quadras de areia",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 85",
+"BALNEARIO": "Praia de Jurerê Internacional",
+"LOCALIZACAO": "Em frente à Avenida dos Pampos",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 70",
+"BALNEARIO": "Praia de Ponta das Canas",
+"LOCALIZACAO": "Em frente à Rua Alcina Janis, n°244, no mar",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 23",
+"BALNEARIO": "Praia de Ponta das Canas",
+"LOCALIZACAO": "Rua Deputado Fernando Viegas, n°103",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 13",
+"BALNEARIO": "Praia de Santo Antônio de Lisboa",
+"LOCALIZACAO": "Em frente à Rua Hipólito Machado",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-14"
+},
+{
+"PONTO_NOME": "Ponto 12",
+"BALNEARIO": "Praia de Santo Antônio de Lisboa",
+"LOCALIZACAO": "Rua Quinze de Novembro, em frente à Praça Roldão da Rocha Pires",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-14"
+},
+{
+"PONTO_NOME": "Ponto 56",
+"BALNEARIO": "Praia do Cachoeira do Bom Jesus",
+"LOCALIZACAO": "Em frente à Rua do Paraíso, n°73",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 09",
+"BALNEARIO": "Praia do Cacupé",
+"LOCALIZACAO": "Estrada Haroldo Soares Glavan, em frente a Passagem A, próximo ao n°4000",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-14"
+},
+{
+"PONTO_NOME": "Ponto 35",
+"BALNEARIO": "Praia do Campeche",
+"LOCALIZACAO": "Em frente à Avenida Pequeno Príncipe, n°3348",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 90",
+"BALNEARIO": "Praia do Campeche",
+"LOCALIZACAO": "Em frente à Rua Campos Limpos, (Rua Lomba do Sabão),  n°281",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 89",
+"BALNEARIO": "Praia do Campeche",
+"LOCALIZACAO": "Avenida Jerônimo Venâncio Chagas, n°113, em frente à passarela de acesso",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 75",
+"BALNEARIO": "Praia do Campeche",
+"LOCALIZACAO": "Avenida Campeche, n°300, no mar",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 17",
+"BALNEARIO": "Praia do Forte",
+"LOCALIZACAO": "Servidão José Cardoso de Oliveira, n°87, na entrada da praia ao lado do Posto de Guarda-Vidas",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 06",
+"BALNEARIO": "Praia do Itaguaçu",
+"LOCALIZACAO": "Rua Desembargador Pedro Silva, n°3130",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-14"
+},
+{
+"PONTO_NOME": "Ponto 87",
+"BALNEARIO": "Praia do Moçambique",
+"LOCALIZACAO": "Rodovia João Gualberto Soares, SC-406, acesso principal à praia",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 91",
+"BALNEARIO": "Praia do Morro das Pedras",
+"LOCALIZACAO": "Rodovia Francisco Thomaz dos Santos, SC-406, n°2089",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 93",
+"BALNEARIO": "Praia do Pântano  do Sul",
+"LOCALIZACAO": "Em frente à Rua José Corrêa Hulse, ao lado do Posto de Guarda-Vidas",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 45",
+"BALNEARIO": "Praia do Pântano do Sul",
+"LOCALIZACAO": "Em frente à Rua Abelardo Otacílio Gomes, n°254",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+},
+{
+"PONTO_NOME": "Ponto 47",
+"BALNEARIO": "Praia do Ribeirão da Ilha",
+"LOCALIZACAO": "Rodovia Baldicero Filomeno, n°7938, próximo a Travessa Sabíno da Silva",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-14"
+},
+{
+"PONTO_NOME": "Ponto 14",
+"BALNEARIO": "Praia do Sambaqui",
+"LOCALIZACAO": "Em frente à Servidão Paraíso das Flores",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-14"
+},
+{
+"PONTO_NOME": "Ponto 15",
+"BALNEARIO": "Praia do Sambaqui",
+"LOCALIZACAO": "Rodovia Rafael da Rocha Pires , n°1964, próximo da Praça Macário da Rocha",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-14"
+},
+{
+"PONTO_NOME": "Ponto 31",
+"BALNEARIO": "Praia do Santinho",
+"LOCALIZACAO": "Em frente à Rua Raul Pereira Caldas, n°388, ao lado do Posto de Guarda-Vidas",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 78",
+"BALNEARIO": "Praia dos Ingleses",
+"LOCALIZACAO": "Estrada Dom João Becker, n°319, em frente à Praça Charles Bento Pereira",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 27",
+"BALNEARIO": "Praia dos Ingleses",
+"LOCALIZACAO": "Em frente à Rua Recanto do Sol",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 77",
+"BALNEARIO": "Praia dos Ingleses",
+"LOCALIZACAO": "Rua das Gaivotas, n°1993, próximo à Rua Morro das Feiticeiras",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 58",
+"BALNEARIO": "Praia dos Ingleses",
+"LOCALIZACAO": "Em frente à Rua Dante de Patta",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 29",
+"BALNEARIO": "Praia dos Ingleses",
+"LOCALIZACAO": "Em frente à Estrada Vereador Onildo Lemos, n°36, lado esquerdo do acesso",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 57",
+"BALNEARIO": "Praia dos Ingleses",
+"LOCALIZACAO": "Estrada Dom João Becker, n°1777, próximo da Rua Ruth Pereira",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 28",
+"BALNEARIO": "Praia dos Ingleses",
+"LOCALIZACAO": "Estrada Dom João  Becker, n°305, ao lado do Posto de Guarda-Vidas",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-16"
+},
+{
+"PONTO_NOME": "Ponto 71",
+"BALNEARIO": "Praia Mole",
+"LOCALIZACAO": "Rodovia Jornalista Manoel de Menzes, n°2001,  ao lado do Posto de Guarda-Vidas",
+"CONDICAO": "PRÓPRIO",
+"ULTIMA_COLETA": "2026-12-15"
+}
+]
+}
