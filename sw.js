@@ -1,4 +1,4 @@
-const cacheName='mi-viaje-brasil-v4';
+const cacheName='mi-viaje-brasil-v5';
 const files=['./','./index.html','./style.css','./app.js','./frases.js','./pronunciar.js','./translator.js','./manifest.json','./icon180.png','./icon192.png','./icon512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(names=>Promise.all(names.filter(n=>n.startsWith('mi-viaje-brasil-')&&n!==cacheName).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
