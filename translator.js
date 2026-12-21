@@ -28,7 +28,9 @@ const out=new DOMParser().parseFromString(data.responseData.translatedText,'text
 $('translated').textContent=out;$('translated').lang=toPt?'pt-BR':'es';
 $('say').textContent=toPt?pronunciar(out):'';
 $('speakResult').hidden=!(toPt&&'speechSynthesis' in window);
-$('result').hidden=false;$('translateStatus').textContent='';
+$('result').hidden=false;
+const pt=toPt?out:text,es=toPt?text:out;
+try{const k='brasil-mis-frases',list=JSON.parse(localStorage.getItem(k)||'[]').filter(x=>x.pt.toLowerCase()!==pt.toLowerCase());list.unshift({es,pt,say:pronunciar(pt),at:Date.now()});localStorage.setItem(k,JSON.stringify(list.slice(0,300)));$('translateStatus').textContent='⭐ Guardada en Frases › Mis frases';window.renderPhrases?.()}catch{$('translateStatus').textContent='No se pudo guardar la frase en este dispositivo.'}
 }catch(e){
 if(id!==request)return;
 $('translateStatus').textContent=e.message==='quota'?'Se acabó el cupo gratuito de hoy. Usa la pestaña Frases.':'No se pudo traducir. Revisa tu internet o usa la pestaña Frases.';

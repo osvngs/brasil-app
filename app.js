@@ -5,7 +5,7 @@ const key='brasil-trip-v1';
 let state={...defaults,...JSON.parse(localStorage.getItem(key)||'{}')},editing=null;
 const categories=['Alimentación','Transporte','Supermercado','Playa','Entretenimiento','Compras','Otros'];
 const quick=[5,10,20,50,100,200];
-const sections={home:['Inicio','⌂'],beaches:['Playas','🏖'],converter:['Conversor','⇄'],expenses:['Gastos','▤'],guide:['Guía','◎'],phrases:['Frases','❝'],translator:['Traductor','文']};
+const sections={home:['Inicio','🏠'],beaches:['Playas','🏖️'],converter:['Dinero','💱'],expenses:['Gastos','🧾'],guide:['Guía','🧭'],phrases:['Frases','💬'],translator:['Traducir','🌐']};
 const fmt=(v,n=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:n,maximumFractionDigits:n});
 const clp=v=>'$'+fmt(v)+' CLP',brl=v=>'R$ '+fmt(v,2);
 const rate=()=>state.source==='prex'?state.prex:state.market;
@@ -18,7 +18,8 @@ function converted(){const v=$('amount').valueAsNumber;$('converted').textConten
 function render(){
 const total=state.expenses.reduce((sum,e)=>sum+e.clp,0),balance=state.budget-total;
 const days=Math.max(0,Math.min(11,1+(Date.parse('2027-01-28')-Date.parse(today()))/86400000)),pct=100*total/state.budget;
-$('home').innerHTML='<article class="hero">Saldo disponible<output>'+clp(balance)+'</output><div>'+(rate()?brl(balance/rate()):'Configura la tasa para ver reales')+'</div><p>'+fmt(pct,1)+' % del presupuesto consumido</p><progress max="100" value="'+Math.min(100,pct)+'"></progress></article><article><h2>Presupuesto diario</h2><output>'+(days?clp(Math.max(0,balance)/days):'Viaje finalizado')+'</output><small>'+days+' días de viaje restantes · incluye el día de hoy durante el viaje</small></article><article><form id="budgetForm"><label>Presupuesto del viaje en CLP<input id="budget" type="number" min="1" step="1" required value="'+state.budget+'"></label><button>Guardar presupuesto</button></form></article>';
+$('home').innerHTML='<div class="tiles">'+[['translator','🌐','Traducir','y guardar frases'],['phrases','💬','Frases','con pronunciación'],['beaches','🏖️','Playas','cámaras y mar'],['guide','🧭','Guía','tips y emergencias']].map(([p,i,t,s])=>'<button type="button" class="tile" data-go="'+p+'"><span>'+i+'</span><b>'+t+'</b><small>'+s+'</small></button>').join('')+'</div><article class="hero">Saldo disponible<output>'+clp(balance)+'</output><div>'+(rate()?brl(balance/rate()):'Configura la tasa para ver reales')+'</div><p>'+fmt(pct,1)+' % del presupuesto consumido</p><progress max="100" value="'+Math.min(100,pct)+'"></progress></article><article><h2>Presupuesto diario</h2><output>'+(days?clp(Math.max(0,balance)/days):'Viaje finalizado')+'</output><small>'+days+' días de viaje restantes · incluye el día de hoy durante el viaje</small></article><article><form id="budgetForm"><label>Presupuesto del viaje en CLP<input id="budget" type="number" min="1" step="1" required value="'+state.budget+'"></label><button>Guardar presupuesto</button></form></article>';
+$('home').onclick=e=>{const t=e.target.closest('[data-go]');if(t)page(t.dataset.go)};
 $('budgetForm').onsubmit=e=>{e.preventDefault();state.budget=$('budget').valueAsNumber;save();render()};
 const stamp=state.source==='prex'?state.prexAt:state.marketAt;
 $('rateInfo').textContent=rate()?(state.source==='prex'?'Prex manual':'Mercado')+' · R$1 = '+fmt(rate(),2)+' CLP · '+new Date(stamp).toLocaleString('es-CL'):'Esperando la primera tasa. También puedes ingresar la de Prex.';
@@ -41,16 +42,21 @@ $('from').onchange=$('amount').oninput=converted;
 for(const n of quick){let b=document.createElement('button');b.textContent='R$'+n;b.onclick=()=>{$('amount').value=n;$('from').value='BRL';converted()};$('quick').append(b)}
 const plain=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 const canSpeak='speechSynthesis' in window;
+const mine=()=>{try{return JSON.parse(localStorage.getItem('brasil-mis-frases')||'[]')}catch{return[]}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function phrases(){
 const q=plain($('search').value.trim());
-const html=frases.map(([title,icon,rows])=>{const found=rows.filter(([es,pt])=>!q||plain(es+' '+pt).includes(q));return found.length?'<details class="group"'+(q?' open':'')+'><summary>'+icon+' '+title+'</summary>'+found.map(([es,pt,say])=>'<div class="phrase"><div><small>'+es+'</small><b lang="pt-BR">'+pt+'</b><i>'+say+'</i></div>'+(canSpeak?'<button type="button" data-say="'+pt+'" aria-label="Escuchar en portugués">🔊</button>':'')+'</div>').join('')+'</details>':''}).join('');
-$('list').innerHTML=html||'<p>No hay frases con esa búsqueda.</p>';
+const saved=mine(),own=saved.map((x,i)=>[x,i]).filter(([x])=>!q||plain(x.es+' '+x.pt).includes(q));
+const mineHtml='<details class="group mine"'+(q||own.length?' open':'')+'><summary>⭐ Mis frases <span class="count">'+saved.length+'</span></summary>'+(own.length?own.map(([x,i])=>'<div class="phrase"><div><small>'+esc(x.es)+'</small><b lang="pt-BR">'+esc(x.pt)+'</b><i>'+esc(x.say)+'</i></div>'+(canSpeak?'<button type="button" data-say="'+esc(x.pt)+'" aria-label="Escuchar en portugués">🔊</button>':'')+'<button type="button" class="del" data-del="'+i+'" aria-label="Borrar frase">🗑</button></div>').join(''):'<p class="empty">'+(q?'Ninguna de tus frases coincide.':'Lo que traduzcas en <b>Traductor</b> se guarda aquí automáticamente, con pronunciación y sonido.')+'</p>')+'</details>';
+const html=mineHtml+frases.map(([title,icon,rows])=>{const found=rows.filter(([es,pt])=>!q||plain(es+' '+pt).includes(q));return found.length?'<details class="group"'+(q?' open':'')+'><summary>'+icon+' '+title+'</summary>'+found.map(([es,pt,say])=>'<div class="phrase"><div><small>'+es+'</small><b lang="pt-BR">'+pt+'</b><i>'+say+'</i></div>'+(canSpeak?'<button type="button" data-say="'+pt+'" aria-label="Escuchar en portugués">🔊</button>':'')+'</div>').join('')+'</details>':''}).join('');
+$('list').innerHTML=html;
 }
 $('search').oninput=phrases;
-$('list').onclick=ev=>{const b=ev.target.closest('[data-say]');if(!b)return;const u=new SpeechSynthesisUtterance(b.dataset.say.replaceAll('/',',').replaceAll('…',''));u.lang='pt-BR';u.rate=.85;const voice=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')==='pt-BR');if(voice)u.voice=voice;u.onerror=()=>{$('voiceNote').hidden=false;$('voiceNote').textContent='No se pudo reproducir el audio en este dispositivo.'};speechSynthesis.cancel();speechSynthesis.speak(u)};
-phrases();
+$('list').onclick=ev=>{const d=ev.target.closest('[data-del]');if(d){if(confirm('¿Borrar esta frase de Mis frases?')){const l=mine();l.splice(+d.dataset.del,1);try{localStorage.setItem('brasil-mis-frases',JSON.stringify(l))}catch{}phrases()}return}const b=ev.target.closest('[data-say]');if(!b)return;const u=new SpeechSynthesisUtterance(b.dataset.say.replaceAll('/',',').replaceAll('…',''));u.lang='pt-BR';u.rate=.85;const voice=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')==='pt-BR');if(voice)u.voice=voice;u.onerror=()=>{$('voiceNote').hidden=false;$('voiceNote').textContent='No se pudo reproducir el audio en este dispositivo.'};speechSynthesis.cancel();speechSynthesis.speak(u)};
+window.renderPhrases=phrases;phrases();
 const scheme=matchMedia('(prefers-color-scheme: dark)');
 function theme(){document.documentElement.dataset.theme=state.theme==='system'?(scheme.matches?'dark':'light'):state.theme;$('theme').textContent={system:'Sistema',dark:'Oscuro',light:'Claro'}[state.theme]}
 $('theme').onclick=()=>{state.theme={system:'dark',dark:'light',light:'system'}[state.theme];save();theme()};scheme.onchange=theme;
+{const d=Math.ceil((Date.parse('2027-01-18T00:00:00-03:00')-Date.now())/86400000);$('countdown').textContent=d>1?'· en '+d+' días':d===1?'· ¡mañana!':''}
 resetForm();theme();page('home');render();if(state.prex)$('manual').value=state.prex;refresh();window.addEventListener('online',refresh);setInterval(refresh,6*3600000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('offline').textContent='Disponible sin conexión en este dispositivo.'}).catch(()=>{$('offline').textContent='Descarga sin conexión pendiente. Vuelve a abrir la app con internet.'});

@@ -3,3 +3,39 @@
 details{border:1px solid var(--line);background:var(--panel);border-radius:16px;margin:10px 0;padding:0 16px}summary{cursor:pointer;font-weight:700;padding:14px 0}.phrase{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0}.phrase div{flex:1}.phrase small,.phrase b,.phrase i{display:block}.phrase b{font-size:18px}.phrase i{color:var(--accent);font-style:normal}.phrase button{min-width:44px}
 textarea{display:block;margin-top:4px;width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}#translate{background:#075744;color:white}#result b,#result i{display:block;overflow-wrap:anywhere}#result b{font-size:24px;margin-top:8px}#result i{color:var(--accent);font-style:normal;font-size:18px;margin-bottom:8px}nav{padding-left:0;padding-right:0}nav button{min-width:0;margin:0;padding:4px 0;font-size:11px}
 nav button{font-size:10px;letter-spacing:-.02em}
+
+/* ---- Interfaz renovada ---- */
+:root{--bg:#f3f7f4;--panel:#fff;--accent:#08724f;--sun:#ffcd3c;--sea:#0b7fa8;--shadow:0 6px 20px #0d3b2a14}
+:root[data-theme=dark]{--bg:#0d1915;--panel:#16261f;--shadow:0 6px 20px #0006}
+body{background:linear-gradient(180deg,#e2f3ea 0,var(--bg) 260px) no-repeat,var(--bg)}
+:root[data-theme=dark] body{background:var(--bg)}
+header{padding-top:18px}header strong{font-size:18px}
+.eyebrow{display:inline-block;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;box-shadow:var(--shadow)}
+h1{font-size:34px;margin-top:8px}
+article,details{border:0;box-shadow:var(--shadow);border-radius:22px}
+.hero{background:linear-gradient(135deg,#075744,#0a8a5f 60%,#14a06b);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:var(--sun);opacity:.25}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;margin:0;padding:14px;border:0;border-radius:20px;background:var(--panel);box-shadow:var(--shadow);color:var(--ink);min-height:96px}
+.tile span{font-size:28px}.tile b{font-size:16px}.tile small{color:var(--muted);font-weight:400}
+.tile:active{transform:scale(.97)}
+nav{border:0;box-shadow:0 -4px 18px #0d3b2a1a;border-radius:22px 22px 0 0}
+nav button{border-radius:14px;color:var(--muted)}nav span{font-size:22px;margin-bottom:1px}
+nav [aria-current=page]{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);box-shadow:none;font-weight:700}
+#search{border-radius:999px;padding-left:16px;background:var(--panel);box-shadow:var(--shadow);border:0}
+summary{list-style:none;display:flex;align-items:center;gap:6px;font-size:17px}summary::-webkit-details-marker{display:none}
+summary:after{content:"›";margin-left:auto;font-size:24px;color:var(--muted);transition:transform .2s}details[open]>summary:after{transform:rotate(90deg)}
+.phrase{gap:8px}.phrase b{font-size:19px}.phrase i{font-weight:600}
+.phrase button{border-radius:50%;width:44px;height:44px;padding:0;background:color-mix(in srgb,var(--accent) 10%,var(--panel));border:0;font-size:18px}
+.phrase .del{background:transparent;opacity:.6}
+.mine{background:linear-gradient(135deg,#fff8dd,var(--panel) 60%)}:root[data-theme=dark] .mine{background:var(--panel)}
+.count{background:var(--sun);color:#3a2c00;border-radius:999px;font-size:12px;padding:1px 8px}
+.empty{color:var(--muted);padding:6px 0 14px}
+.beach h2{margin-bottom:2px}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+.stats span{background:var(--bg);border-radius:12px;padding:8px 2px;text-align:center;font-weight:700;font-size:14px}.stats em{display:block;font-style:normal;font-weight:400;font-size:11px;color:var(--muted)}
+.cam{display:block;text-align:center;margin-top:10px;padding:12px;border-radius:14px;background:var(--sea);color:#fff;font-weight:700;text-decoration:none}
+#translate,form button:first-of-type{border-radius:999px;padding:8px 22px;border:0}
+#direction{border-radius:999px}
+textarea{border-radius:16px;font-size:18px}
+#result{background:var(--bg);border-radius:16px;padding:12px 14px;margin-top:12px}
+nav{padding-left:6px;padding-right:6px}nav button{font-size:10px}
