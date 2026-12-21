@@ -41,3 +41,9 @@ textarea{border-radius:16px;font-size:18px}
 nav{padding-left:6px;padding-right:6px}nav button{font-size:10px}
 .apt{margin:10px 0 0;padding:10px 12px;border-radius:14px}.apt b,.apt small{display:block}.apt small{color:inherit;opacity:.8;margin-top:2px}
 .apt.ok{background:#dff5e8;color:#0b5a36}.apt.parcial{background:#fff3cd;color:#6b4e00}.apt.no{background:#fde2e1;color:#8a1c17}.apt.sin{background:var(--bg);color:var(--muted)}
+.zona{background:transparent;box-shadow:none;padding:0}.zona>summary{background:var(--panel);box-shadow:var(--shadow);border-radius:18px;padding:14px 16px;margin-bottom:6px}
+.zona .beach{margin:8px 0}.zok{margin-left:6px;font-weight:500;color:var(--muted);font-size:13px}
+.cam.near{background:var(--bg);color:var(--sea);border:1px solid var(--line)}
+.playall{display:block;width:100%;margin:2px 0 8px;border-radius:999px;border:0;background:var(--accent);color:#fff;font-size:14px}
+.playall.on{background:#b3261e}
+.phrase.now{background:color-mix(in srgb,var(--sun) 30%,transparent);border-radius:12px;padding-left:8px}
