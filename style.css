@@ -39,3 +39,5 @@ summary:after{content:"›";margin-left:auto;font-size:24px;color:var(--muted);t
 textarea{border-radius:16px;font-size:18px}
 #result{background:var(--bg);border-radius:16px;padding:12px 14px;margin-top:12px}
 nav{padding-left:6px;padding-right:6px}nav button{font-size:10px}
+.apt{margin:10px 0 0;padding:10px 12px;border-radius:14px}.apt b,.apt small{display:block}.apt small{color:inherit;opacity:.8;margin-top:2px}
+.apt.ok{background:#dff5e8;color:#0b5a36}.apt.parcial{background:#fff3cd;color:#6b4e00}.apt.no{background:#fde2e1;color:#8a1c17}.apt.sin{background:var(--bg);color:var(--muted)}
