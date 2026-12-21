@@ -5,7 +5,7 @@ const key='brasil-trip-v1';
 let state={...defaults,...JSON.parse(localStorage.getItem(key)||'{}')},editing=null;
 const categories=['Alimentación','Transporte','Supermercado','Playa','Entretenimiento','Compras','Otros'];
 const quick=[5,10,20,50,100,200];
-const sections={home:['Inicio','⌂'],converter:['Conversor','⇄'],expenses:['Gastos','▤'],guide:['Guía','◎']};
+const sections={home:['Inicio','⌂'],converter:['Conversor','⇄'],expenses:['Gastos','▤'],guide:['Guía','◎'],phrases:['Frases','❝']};
 const fmt=(v,n=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:n,maximumFractionDigits:n});
 const clp=v=>'$'+fmt(v)+' CLP',brl=v=>'R$ '+fmt(v,2);
 const rate=()=>state.source==='prex'?state.prex:state.market;
@@ -39,6 +39,16 @@ async function refresh(){try{const res=await fetch('https://open.er-api.com/v6/l
 $('auto').onclick=async()=>{if(!state.market)await refresh();if(state.market){state.source='auto';save();render();refresh()}};
 $('from').onchange=$('amount').oninput=converted;
 for(const n of quick){let b=document.createElement('button');b.textContent='R$'+n;b.onclick=()=>{$('amount').value=n;$('from').value='BRL';converted()};$('quick').append(b)}
+const plain=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+const canSpeak='speechSynthesis' in window;
+function phrases(){
+const q=plain($('search').value.trim());
+const html=frases.map(([title,icon,rows])=>{const found=rows.filter(([es,pt])=>!q||plain(es+' '+pt).includes(q));return found.length?'<details class="group"'+(q?' open':'')+'><summary>'+icon+' '+title+'</summary>'+found.map(([es,pt,say])=>'<div class="phrase"><div><small>'+es+'</small><b lang="pt-BR">'+pt+'</b><i>'+say+'</i></div>'+(canSpeak?'<button type="button" data-say="'+pt+'" aria-label="Escuchar en portugués">🔊</button>':'')+'</div>').join('')+'</details>':''}).join('');
+$('list').innerHTML=html||'<p>No hay frases con esa búsqueda.</p>';
+}
+$('search').oninput=phrases;
+$('list').onclick=ev=>{const b=ev.target.closest('[data-say]');if(!b)return;const u=new SpeechSynthesisUtterance(b.dataset.say.replaceAll('/',',').replaceAll('…',''));u.lang='pt-BR';u.rate=.85;const voice=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')==='pt-BR');if(voice)u.voice=voice;u.onerror=()=>{$('voiceNote').hidden=false;$('voiceNote').textContent='No se pudo reproducir el audio en este dispositivo.'};speechSynthesis.cancel();speechSynthesis.speak(u)};
+phrases();
 const scheme=matchMedia('(prefers-color-scheme: dark)');
 function theme(){document.documentElement.dataset.theme=state.theme==='system'?(scheme.matches?'dark':'light'):state.theme;$('theme').textContent={system:'Sistema',dark:'Oscuro',light:'Claro'}[state.theme]}
 $('theme').onclick=()=>{state.theme={system:'dark',dark:'light',light:'system'}[state.theme];save();theme()};scheme.onchange=theme;
