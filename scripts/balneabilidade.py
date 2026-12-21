@@ -11,6 +11,7 @@ floripa = [
 ]
 if not floripa:
     sys.exit("El IMA no devolvió puntos de Florianópolis; no se actualiza el archivo.")
+import os; os.makedirs("data", exist_ok=True)
 out = {"fuente": URL, "consultado": datetime.now(timezone.utc).isoformat(timespec="minutes"), "pontos": floripa}
 with open("data/balneabilidade.json", "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=0)
