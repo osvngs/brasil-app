@@ -19,9 +19,9 @@ const norm=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
 const fecha=d=>d?new Date(d+'T12:00:00').toLocaleDateString('es-CL',{day:'numeric',month:'short'}):'';
 function aptitud(i){
 if(!agua)return '';
-const ps=agua.filter(p=>norm(p.BALNEARIO).includes(claves[i]));
+const ps=agua.filter(p=>norm(p.BALNEARIO).includes(claves[i])&&/^(im)?proprio$/.test(norm(p.CONDICAO)));
 if(!ps.length)return '<div class="apt sin">❔ Sin punto de medición del IMA</div>';
-const malos=ps.filter(p=>!/^PROPRIO/.test(norm(p.CONDICAO).toUpperCase().replace('PRÓ','PRO'))&&norm(p.CONDICAO)!=='proprio');
+const malos=ps.filter(p=>norm(p.CONDICAO)==='improprio');
 const ult=ps.map(p=>p.ULTIMA_COLETA).filter(Boolean).sort().pop();
 const cls=!malos.length?'ok':malos.length===ps.length?'no':'parcial';
 const txt=!malos.length?'✅ Apta para el baño':malos.length===ps.length?'⛔ No apta para el baño':'⚠️ Apta, salvo '+malos.length+' de '+ps.length+' puntos';
