@@ -5,14 +5,14 @@ const key='brasil-trip-v1';
 let state={...defaults,...JSON.parse(localStorage.getItem(key)||'{}')},editing=null;
 const categories=['Alimentación','Transporte','Supermercado','Playa','Entretenimiento','Compras','Otros'];
 const quick=[5,10,20,50,100,200];
-const sections={home:['Inicio','⌂'],converter:['Conversor','⇄'],expenses:['Gastos','▤'],guide:['Guía','◎'],phrases:['Frases','❝'],translator:['Traductor','文']};
+const sections={home:['Inicio','⌂'],beaches:['Playas','🏖'],converter:['Conversor','⇄'],expenses:['Gastos','▤'],guide:['Guía','◎'],phrases:['Frases','❝'],translator:['Traductor','文']};
 const fmt=(v,n=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:n,maximumFractionDigits:n});
 const clp=v=>'$'+fmt(v)+' CLP',brl=v=>'R$ '+fmt(v,2);
 const rate=()=>state.source==='prex'?state.prex:state.market;
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date());
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{alert('No se pudo guardar en este dispositivo. Revisa el espacio disponible.');throw Error('Almacenamiento no disponible')}}
 function table(rows,left,right){return '<table><thead><tr><th>'+left+'</th><th>'+right+'</th></tr></thead><tbody>'+rows.map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>').join('')+'</tbody></table>'}
-function page(id){for(const view in sections){$(view).hidden=view!==id;document.querySelector('[data-page="'+view+'"]').setAttribute('aria-current',view===id?'page':'false')}$('heading').textContent=sections[id][0];window.scrollTo(0,0)}
+function page(id){for(const view in sections){$(view).hidden=view!==id;document.querySelector('[data-page="'+view+'"]').setAttribute('aria-current',view===id?'page':'false')}$('heading').textContent=sections[id][0];window.scrollTo(0,0);if(id==='beaches')loadBeaches()}
 for(const [id,[label,icon]] of Object.entries(sections)){let b=document.createElement('button');b.dataset.page=id;b.innerHTML='<span aria-hidden="true">'+icon+'</span>'+label;b.onclick=()=>page(id);document.querySelector('nav').append(b)}
 function converted(){const v=$('amount').valueAsNumber;$('converted').textContent=!rate()?'Ingresa la tasa en CLP':!Number.isFinite(v)||v<0?'—':$('from').value==='BRL'?clp(v*rate()):brl(v/rate())}
 function render(){
