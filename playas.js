@@ -77,7 +77,7 @@ return '<div class="apt '+cls+'"><b>'+txt+'</b><small>'+ps.length+' punto'+(ps.l
 }
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function cargarAgua(){
-const intentos=[['https://balneabilidade.ima.sc.gov.br/relatorio/mapa',l=>l.filter(p=>norm(p.MUNICIPIO).includes('florian'))],['data/balneabilidade.json',j=>j.pontos]];
+const intentos=[['data/balneabilidade.json',j=>j.pontos],['https://balneabilidade.ima.sc.gov.br/relatorio/mapa',l=>l.filter(p=>norm(p.MUNICIPIO).includes('florian'))]];
 for(const [url,pick] of intentos){
 try{const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)continue;const ps=pick(await r.json());if(Array.isArray(ps)&&ps.length){agua=ps;try{localStorage.setItem('brasil-agua',JSON.stringify(ps))}catch{}draw();return}}catch{}
 }
