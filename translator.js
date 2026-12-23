@@ -17,6 +17,7 @@ async function translate(){
 const text=$('source').value.trim(),id=++request;
 $('result').hidden=true;
 if(!text){$('translateStatus').textContent='Escribe algo para traducir.';return}
+if(!navigator.onLine){$('translateStatus').textContent='Sin internet. Consulta las frases guardadas en Frases.';return}
 $('translateStatus').textContent='Traduciendo…';$('translate').disabled=true;
 try{
 const res=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+(toPt?'es|pt-BR':'pt-BR|es'),{signal:AbortSignal.timeout(10000)});

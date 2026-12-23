@@ -65,4 +65,29 @@ function theme(){document.documentElement.dataset.theme=state.theme==='system'?(
 $('theme').onclick=()=>{state.theme={system:'dark',dark:'light',light:'system'}[state.theme];save();theme()};scheme.onchange=theme;
 {const d=Math.ceil((Date.parse('2027-01-18T00:00:00-03:00')-Date.now())/86400000);$('countdown').textContent=d>1?'· en '+d+' días':d===1?'· ¡mañana!':''}
 resetForm();theme();page('home');render();if(state.prex)$('manual').value=state.prex;refresh();window.addEventListener('online',refresh);setInterval(refresh,6*3600000);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('offline').textContent='Disponible sin conexión en este dispositivo.'}).catch(()=>{$('offline').textContent='Descarga sin conexión pendiente. Vuelve a abrir la app con internet.'});
+
+async function checkOffline() {
+  const status = $('offline');
+  status.setAttribute('role','status');
+  status.textContent = 'Preparando la app para usarla sin internet…';
+  const pending = 'Descarga pendiente. Abre la app con internet para guardar los recursos.';
+  const timer = setTimeout(() => { status.textContent = pending; }, 15000);
+  try {
+    await navigator.serviceWorker.register('./sw.js');
+    const registration = await navigator.serviceWorker.ready;
+    const channel = new MessageChannel();
+    channel.port1.onmessage = ({data}) => {
+      clearTimeout(timer);
+      channel.port1.close();
+      status.textContent = data === true
+        ? 'Sin internet puedes consultar frases y la guía, registrar gastos y convertir con una tasa guardada. Traducir y actualizar datos requiere conexión.'
+        : pending;
+    };
+    registration.active.postMessage('check-offline', [channel.port2]);
+  } catch {
+    clearTimeout(timer);
+    status.textContent = pending;
+  }
+}
+if ('serviceWorker' in navigator) checkOffline();
+else $('offline').textContent = 'Este navegador no permite preparar la app sin conexión.';
