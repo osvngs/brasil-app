@@ -89,11 +89,23 @@ function tarjeta(i){
 const [n,,,,desc,,c,propia]=playas[i],d=data?.[i],[url,camNombre]=cams[c];
 return '<article class="beach"><h2>'+n+'</h2><small>'+desc+'</small>'+aptitud(i)+(d?'<div class="stats"><span>🌊 '+num(d.sea.wave_height,1)+' m<em>olas</em></span><span>💧 '+num(d.sea.sea_surface_temperature)+'°<em>agua</em></span><span>🌡️ '+num(d.air.temperature_2m)+'°<em>aire</em></span><span>💨 '+num(d.air.wind_speed_10m)+'<em>km/h</em></span><span>☀️ '+num(d.air.uv_index)+'<em>UV</em></span></div>':'')+'<a class="cam'+(propia?'':' near')+'" href="'+url+'" target="_blank" rel="noopener">📷 '+(propia?'Ver cámara en vivo':'Cámara más cercana: '+camNombre)+'</a></article>';
 }
+let userMoved=false; for(const type of ['wheel','touchmove','keydown'])window.addEventListener(type,()=>{userMoved=true},{passive:true}); function showBeach(name){userMoved=false;
+ const card=[...$('beachList').querySelectorAll('.beach')].find(c=>c.querySelector('h2').textContent===name);
+ if(!card)return;
+ card.closest('details').open=true;
+ card.tabIndex=-1;
+ card.focus({preventScroll:true});
+ card.scrollIntoView({block:'center'});
+}
+window.showBeach=showBeach;
 function draw(){
+const current=document.querySelector('#beachList .beach:focus');
+const keep=current && !document.getElementById('beaches').hidden && !userMoved;
 const abiertas=[...document.querySelectorAll('#beachList details[open]')].map(x=>x.dataset.z);
 $('beachList').innerHTML=zonas.map((z,zi)=>{const idx=playas.map((p,i)=>p[3]===zi?i:-1).filter(i=>i>=0);
 const ok=agua?idx.filter(i=>/class="apt ok/.test(aptitud(i))).length:null;
 return '<details class="zona" data-z="'+zi+'"'+(abiertas.includes(String(zi))||(!abiertas.length&&zi<2)?' open':'')+'><summary>'+z+' <span class="count">'+idx.length+'</span>'+(ok!==null?'<small class="zok">✅ '+ok+(ok===1?' apta':' aptas')+'</small>':'')+'</summary>'+idx.map(tarjeta).join('')+'</details>'}).join('');
+if(keep)showBeach(current.querySelector('h2').textContent);
 }
 async function get(url){
 const res=await fetch(url,{signal:AbortSignal.timeout(10000)});
@@ -103,13 +115,43 @@ if(!res.ok)throw Error();
 if(!Array.isArray(list)||list.length!==playas.length||!list.every(x=>x.current))throw Error();
 return list.map(x=>x.current);
 }
+function updateCoast(){
+ const label=$('weather'),button=document.querySelector('#home .spot');
+ if(!label||!button)return;
+ const fresh=Date.now()-at<1800000;
+ const air=fresh&&data?.[playas.findIndex(p=>p[0]==='Beira-Mar Norte')]?.air;
+ const sky=c=>!Number.isFinite(c)?'':c===0?'Despejado':c<3?'Parcialmente nublado':c===3?'Nublado':c<=48?'Niebla':c<60?'Llovizna':c<70?'Lluvia':c<80?'Nieve':c<85?'Chubascos':c<95?'Nieve':'Tormenta';
+ const waiting=loading?'Consultando el tiempo…':'Clima no disponible';
+ label.textContent=Number.isFinite(air?.temperature_2m)?[num(air.temperature_2m)+' °C',sky(air.weather_code),air.time?.slice(11,16)].filter(Boolean).join(' · '):waiting;
+ const candidates=[];
+ if(fresh)data?.forEach(({air:a},i)=>{
+   if(playas[i][3]===4||![a.precipitation,a.wind_speed_10m,a.weather_code].every(Number.isFinite))return;
+   if(a.precipitation!==0||a.weather_code>3)return;
+   candidates.push({name:playas[i][0],wind:a.wind_speed_10m,code:a.weather_code});
+ });
+ candidates.sort((a,b)=>a.wind-b.wind||a.code-b.code);
+ const best=candidates[0];
+ if(best){
+   button.dataset.beach=best.name;
+   button.querySelector('span').textContent='PLAYA DESTACADA · AHORA';
+   button.querySelector('strong').textContent=best.name+' ↗';
+   $('reason').textContent='Sin lluvia · '+num(best.wind)+' km/h de viento';
+ }else{
+   delete button.dataset.beach;
+   button.querySelector('span').textContent='COSTA DE FLORIANÓPOLIS';
+   button.querySelector('strong').textContent='Explorar playas ↗';
+   $('reason').textContent=loading?'Comparando condiciones…':Number.isFinite(air?.precipitation)?'Sin destacada por ahora':'Sin datos recientes para comparar';
+ }
+}
+window.updateCoast=updateCoast;
+
 async function load(force){
 if(force||!agua)cargarAgua();
 if(loading||(!force&&data&&Date.now()-at<1800000))return;
-loading=true;$('beachStatus').textContent='Actualizando…';
+loading=true;updateCoast();$('beachStatus').textContent='Actualizando…';
 const where='latitude='+playas.map(p=>p[1])+'&longitude='+playas.map(p=>p[2])+'&timezone=America%2FSao_Paulo&current=';
 try{
-const results=await Promise.allSettled([get('https://marine-api.open-meteo.com/v1/marine?'+where+'wave_height,sea_surface_temperature'),get('https://api.open-meteo.com/v1/forecast?'+where+'temperature_2m,wind_speed_10m,uv_index')]);
+const results=await Promise.allSettled([get('https://marine-api.open-meteo.com/v1/marine?'+where+'wave_height,sea_surface_temperature'),get('https://api.open-meteo.com/v1/forecast?'+where+'temperature_2m,wind_speed_10m,uv_index,weather_code,precipitation')]);
 const [sea,air]=results.map(r=>r.status==='fulfilled'?r.value:null);
 if(!sea&&!air)throw Error(results.some(r=>r.reason?.message==='limit')?'limit':'');
 data=playas.map((p,i)=>({sea:sea?.[i]||{},air:air?.[i]||{}}));at=Date.now();
@@ -117,9 +159,13 @@ $('beachStatus').textContent='Consultado a las '+new Date(at).toLocaleTimeString
 }catch(e){
 $('beachStatus').textContent=e.message==='limit'?'El servicio de datos llegó a su límite diario. Intenta más tarde; las cámaras siguen funcionando.':data?'No se pudo actualizar. Ves los últimos datos consultados a las '+new Date(at).toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'})+'.':'No se pudieron cargar las condiciones. Revisa tu internet.';
 }
-loading=false;draw();
+loading=false;draw();updateCoast();
 }
 draw();
 $('beachRefresh').onclick=()=>load(true);
 window.loadBeaches=load;
+const resume=()=>{if(!document.hidden)load(false)};
+window.addEventListener('online',resume);
+document.addEventListener('visibilitychange',resume);
+setInterval(resume,60000);
 })();

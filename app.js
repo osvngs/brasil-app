@@ -12,14 +12,14 @@ const rate=()=>state.source==='prex'?state.prex:state.market;
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date());
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{alert('No se pudo guardar en este dispositivo. Revisa el espacio disponible.');throw Error('Almacenamiento no disponible')}}
 function table(rows,left,right){return '<table><thead><tr><th>'+left+'</th><th>'+right+'</th></tr></thead><tbody>'+rows.map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>').join('')+'</tbody></table>'}
-function page(id){if(window.speechSynthesis)speechSynthesis.cancel();if(typeof stopAll==='function'&&window.speechSynthesis)speechSynthesis.cancel();for(const view in sections){$(view).hidden=view!==id;document.querySelector('[data-page="'+view+'"]').setAttribute('aria-current',view===id?'page':'false')}$('heading').textContent=sections[id][0];window.scrollTo(0,0);if(id==='beaches')loadBeaches()}
-for(const [id,[label,icon]] of Object.entries(sections)){let b=document.createElement('button');b.dataset.page=id;b.innerHTML='<span aria-hidden="true">'+icon+'</span>'+label;b.onclick=()=>page(id);document.querySelector('nav').append(b)}
+function page(id){document.body.dataset.view=id;if(window.speechSynthesis)speechSynthesis.cancel();if(typeof stopAll==='function'&&window.speechSynthesis)speechSynthesis.cancel();for(const view in sections){$(view).hidden=view!==id;document.querySelector('[data-page="'+view+'"]').setAttribute('aria-current',view===id?'page':'false')}$('heading').textContent=sections[id][0];window.scrollTo(0,0);if(id==='beaches')loadBeaches()}
+for(const [id,[label,icon]] of Object.entries(sections)){let b=document.createElement('button');b.dataset.page=id;b.innerHTML='<span aria-hidden="true">'+ico(id)+'</span>'+label;b.onclick=()=>page(id);document.querySelector('nav').append(b)}
 function converted(){const v=$('amount').valueAsNumber;$('converted').textContent=!rate()?'Ingresa la tasa en CLP':!Number.isFinite(v)||v<0?'—':$('from').value==='BRL'?clp(v*rate()):brl(v/rate())}
 function render(){
 const total=state.expenses.reduce((sum,e)=>sum+e.clp,0),balance=state.budget-total;
 const days=Math.max(0,Math.min(11,1+(Date.parse('2027-01-28')-Date.parse(today()))/86400000)),pct=100*total/state.budget;
-$('home').innerHTML='<div class="tiles">'+[['translator','🌐','Traducir','y guardar frases'],['phrases','💬','Frases','con pronunciación'],['beaches','🏖️','Playas','cámaras y mar'],['guide','🧭','Guía','tips y emergencias']].map(([p,i,t,s])=>'<button type="button" class="tile" data-go="'+p+'"><span>'+i+'</span><b>'+t+'</b><small>'+s+'</small></button>').join('')+'</div><article class="hero">Saldo disponible<output>'+clp(balance)+'</output><div>'+(rate()?brl(balance/rate()):'Configura la tasa para ver reales')+'</div><p>'+fmt(pct,1)+' % del presupuesto consumido</p><progress max="100" value="'+Math.min(100,pct)+'"></progress></article><article><h2>Presupuesto diario</h2><output>'+(days?clp(Math.max(0,balance)/days):'Viaje finalizado')+'</output><small>'+days+' días de viaje restantes · incluye el día de hoy durante el viaje</small></article><article><form id="budgetForm"><label>Presupuesto del viaje en CLP<input id="budget" type="number" min="1" step="1" required value="'+state.budget+'"></label><button>Guardar presupuesto</button></form></article>';
-$('home').onclick=e=>{const t=e.target.closest('[data-go]');if(t)page(t.dataset.go)};
+$('home').innerHTML=dashboard(balance,pct,days);wire();
+$('home').onclick=e=>{const t=e.target.closest('[data-go]');if(!t)return;if(t.dataset.beach){page('beaches');showBeach(t.dataset.beach);return}if(t.dataset.go==='sos'){page('guide');const d=[...$('guide').querySelectorAll('details')].find(d=>d.textContent.includes('Emergencias'));if(d){d.open=true;d.scrollIntoView({block:'center'})}}else page(t.dataset.go)};
 $('budgetForm').onsubmit=e=>{e.preventDefault();state.budget=$('budget').valueAsNumber;save();render()};
 const stamp=state.source==='prex'?state.prexAt:state.marketAt;
 $('rateInfo').textContent=rate()?(state.source==='prex'?'Prex manual':'Mercado')+' · R$1 = '+fmt(rate(),2)+' CLP · '+new Date(stamp).toLocaleString('es-CL'):'Esperando la primera tasa. También puedes ingresar la de Prex.';
@@ -61,10 +61,13 @@ $('search').oninput=phrases;
 $('list').onclick=ev=>{const s=ev.target.closest('[data-fpt]');if(s){const l=favs(),i=l.findIndex(f=>f.pt===s.dataset.fpt);if(i>=0)l.splice(i,1);else l.unshift({es:s.dataset.fes,pt:s.dataset.fpt,say:s.dataset.fsay});try{localStorage.setItem(favKey,JSON.stringify(l))}catch{}phrases(true);return}const d=ev.target.closest('[data-del]');if(d){if(confirm('¿Borrar esta frase de Mis frases?')){const l=mine();l.splice(+d.dataset.del,1);try{localStorage.setItem('brasil-mis-frases',JSON.stringify(l))}catch{}phrases()}return}const b=ev.target.closest('[data-say]');if(!b)return;const u=new SpeechSynthesisUtterance(b.dataset.say.replaceAll('/',',').replaceAll('…',''));u.lang='pt-BR';u.rate=.85;const voice=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')==='pt-BR');if(voice)u.voice=voice;u.onerror=()=>{$('voiceNote').hidden=false;$('voiceNote').textContent='No se pudo reproducir el audio en este dispositivo.'};speechSynthesis.cancel();speechSynthesis.speak(u)};
 window.renderPhrases=phrases;phrases();
 const scheme=matchMedia('(prefers-color-scheme: dark)');
-function theme(){document.documentElement.dataset.theme=state.theme==='system'?(scheme.matches?'dark':'light'):state.theme;$('theme').textContent={system:'Sistema',dark:'Oscuro',light:'Claro'}[state.theme]}
+function theme(){document.documentElement.dataset.theme=state.theme==='system'?(scheme.matches?'dark':'light'):state.theme;$('theme').innerHTML=ico('moon');$('theme').title={system:'Sistema',dark:'Oscuro',light:'Claro'}[state.theme]}
 $('theme').onclick=()=>{state.theme={system:'dark',dark:'light',light:'system'}[state.theme];save();theme()};scheme.onchange=theme;
 {const d=Math.ceil((Date.parse('2027-01-18T00:00:00-03:00')-Date.now())/86400000);$('countdown').textContent=d>1?'· en '+d+' días':d===1?'· ¡mañana!':''}
 resetForm();theme();page('home');render();if(state.prex)$('manual').value=state.prex;refresh();window.addEventListener('online',refresh);setInterval(refresh,6*3600000);
+
+
+loadBeaches(false);
 
 async function checkOffline() {
   const status = $('offline');

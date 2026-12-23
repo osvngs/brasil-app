@@ -1,0 +1,57 @@
+:root{--bg:#f4f6f4;--accent:#006955;--ink:#123d39}
+body{font-family:"Segoe UI",sans-serif}
+header,main,nav{max-width:540px}
+header{padding:12px 16px 0;font-size:17px;letter-spacing:-.5px}
+header img{width:32px;height:32px}
+header small{font-size:11px;letter-spacing:0;color:var(--muted)}
+main{padding:12px 15px 110px}
+.eyebrow,body[data-view=home] h1,nav button[data-page=translator],nav button[data-page=phrases]{display:none}
+nav{display:grid;grid-template-columns:repeat(5,1fr);background:var(--panel);border-radius:22px 22px 0 0;box-shadow:0 -5px 30px #00251a0b}
+nav button{font-size:11px}
+nav button span{display:flex;justify-content:center}
+nav button[aria-current=page]{background:#bdeee0;color:#00534a}
+#home button,header button{background:none;border:0;color:inherit;min-height:0;padding:0;width:auto}
+header button,#editBudget,#swap{display:grid;place-items:center;width:38px!important;height:38px;border-radius:50%;background:var(--panel)}
+.coast,.spot{background:linear-gradient(90deg,#013e44f7,#00474988 45%,transparent 77%),url(costa.svg) right center/cover;color:white;border-radius:24px;padding:22px;min-height:166px;font-size:13px}
+.coast small,.spot span{font-weight:700;letter-spacing:1.6px;font-size:10px;color:#c6fff0}
+.coast h2{font-size:clamp(27px,7vw,35px);letter-spacing:-1.4px;margin:2px 0}
+.coast div{margin-top:19px;font-size:12px}
+#home article{padding:16px 19px;border-radius:21px;box-shadow:0 5px 14px #103c3506}
+#home .cash{background:#064f49;color:#e1fff6;border:none;font-size:14px;padding-top:9px}
+.money{font-size:clamp(26px,7vw,34px);font-weight:700;letter-spacing:-1.3px;color:white;line-height:1.15}
+.line,.short{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.cash .line:last-of-type{font-size:12px}
+.cash progress{appearance:none;display:block;height:6px;margin:15px 0 9px;border:none}
+.cash progress::-webkit-progress-bar{background:#ffffff38;border-radius:9px}
+.cash progress::-webkit-progress-value{background:#ffcd68;border-radius:9px}
+#home #editBudget{background:#ffffff17}
+#editBudget svg{width:17px}
+#home #budgetForm button{padding:10px;color:white}
+.short{margin:18px 0}
+#home .short button{flex:1;font-size:clamp(10px,2.8vw,13px);font-weight:600}
+.short span{display:grid;place-items:center;background:#cdeee5;color:#006856;width:49px;height:49px;border-radius:17px;margin:0 auto 7px}
+.short button:nth-child(2) span{background:#ffe9bd;color:#94540a}
+.short button:nth-child(3) span{background:#d8eaff;color:#14598b}
+.short button:last-child span{background:#ffe0d8;color:#ac392a}
+.exchange h2{font-size:17px;letter-spacing:-.5px;margin:0}
+#home .exchange button{color:var(--accent);font-size:13px}
+.exchange .line+.line{margin-top:14px}
+.exchange label,.answer{flex:1;min-width:0;background:var(--bg);border-radius:13px;padding:10px;margin:0;display:block;font-size:12px;color:var(--muted)}
+.exchange input,.exchange output{border:0;background:none;padding:0;margin:0;color:var(--ink);font-size:21px;line-height:30px;font-weight:700;height:30px;min-height:0;width:100%;overflow:auto;letter-spacing:-.5px}
+#home .spot{display:block;text-align:left;width:100%;padding:20px;color:white;min-height:125px;background:linear-gradient(90deg,#004840,#00484077 50%,transparent),url(costa.svg) right bottom/cover;font-size:13px}
+.spot strong{display:block;font-size:23px}
+#home button:hover{filter:brightness(.92)}
+[data-theme=dark] .exchange input{color:white}
+@media(max-width:420px){.coast{background-position:75% center;background-size:cover}.coast h2{text-shadow:0 1px 5px #003d40}}
+.exchange input:focus{outline:0}
+.exchange label:focus-within{box-shadow:0 0 0 2px var(--accent)}
+.exchange input[aria-invalid=true]{color:#db6544}
+.exchange .line+.line{gap:14px}
+.beach:focus{outline:none}
+
+.credit{display:block;font-size:12px;margin:9px 5px;color:var(--muted)}
+#home .spot{background-image:linear-gradient(90deg,#004840 4%,#004840c9 56%,#00484022),url(costa.svg)}
+#home .spot strong{max-width:86%;line-height:1.15;margin:7px 0}
+#weather{text-shadow:0 1px 3px #003c47}
+
+#offline{display:block;margin:12px 5px;color:var(--muted);font-size:12px}
