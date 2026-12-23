@@ -1,7 +1,7 @@
 'use strict';
 // Cambiar versión al modificar los recursos de la interfaz.
 const prefix = 'brasil-app:' + self.registration.scope + ':';
-const version = prefix + 'v2';
+const version = prefix + 'v3';
 const assets = ['index.html','preview.css','preview.js','costa.svg','style.css','app.js','frases.js','respuestas.js',
   'pronunciar.js','translator.js','guia.js','playas.js','manifest.json',
   'icon180.png','icon192.png','icon512.png'];

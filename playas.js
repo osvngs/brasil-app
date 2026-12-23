@@ -68,30 +68,112 @@ const fecha=d=>d?new Date(d+'T12:00:00').toLocaleDateString('es-CL',{day:'numeri
 function aptitud(i){
 if(!agua)return '';
 const ps=agua.filter(p=>lugar(p.BALNEARIO)===playas[i][5]&&/^(im)?proprio$/.test(norm(p.CONDICAO)));
-if(!ps.length)return '<div class="apt sin">❔ El IMA no mide esta playa</div>';
+if(!ps.length)return '<div class="apt sin">Sin mediciones del IMA</div>';
 const malos=ps.filter(p=>norm(p.CONDICAO)==='improprio');
 const ult=ps.map(p=>p.ULTIMA_COLETA).filter(Boolean).sort().pop();
 const cls=!malos.length?'ok':malos.length===ps.length?'no':'parcial';
-const txt=!malos.length?'✅ Apta para el baño':malos.length===ps.length?'⛔ No apta para el baño':'⚠️ Apta, salvo '+malos.length+' de '+ps.length+' puntos';
+const txt=!malos.length?'Agua apta según IMA':malos.length===ps.length?'Agua no apta según IMA':'Agua no apta en '+malos.length+' de '+ps.length+' puntos';
 return '<div class="apt '+cls+'"><b>'+txt+'</b><small>'+ps.length+' punto'+(ps.length>1?'s':'')+' medido'+(ps.length>1?'s':'')+(ult?' · muestra del '+fecha(ult):'')+'</small>'+(malos.length&&malos.length<ps.length?'<small>Evita: '+malos.map(p=>esc(p.LOCALIZACAO||p.PONTO_NOME)).join('; ')+'</small>':'')+'</div>';
 }
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function cargarAgua(){
 const intentos=[['data/balneabilidade.json',j=>j.pontos],['https://balneabilidade.ima.sc.gov.br/relatorio/mapa',l=>l.filter(p=>norm(p.MUNICIPIO).includes('florian'))]];
 for(const [url,pick] of intentos){
-try{const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)continue;const ps=pick(await r.json());if(Array.isArray(ps)&&ps.length){agua=ps;try{localStorage.setItem('brasil-agua',JSON.stringify(ps))}catch{}draw();return}}catch{}
+try{const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)continue;const ps=pick(await r.json());if(Array.isArray(ps)&&ps.length){$('aguaStatus').textContent='';agua=ps;try{localStorage.setItem('brasil-agua',JSON.stringify(ps))}catch{}draw();return}}catch{}
 }
 try{agua=JSON.parse(localStorage.getItem('brasil-agua')||'null')}catch{}
 $('aguaStatus').textContent=agua?'No se pudo actualizar la calidad del agua; ves la última consulta guardada.':'No se pudo consultar la calidad del agua. Usa el enlace del IMA.';
 draw();
 }
-function tarjeta(i){
-const [n,,,,desc,,c,propia]=playas[i],d=data?.[i],[url,camNombre]=cams[c];
-return '<article class="beach"><h2>'+n+'</h2><small>'+desc+'</small>'+aptitud(i)+(d?'<div class="stats"><span>🌊 '+num(d.sea.wave_height,1)+' m<em>olas</em></span><span>💧 '+num(d.sea.sea_surface_temperature)+'°<em>agua</em></span><span>🌡️ '+num(d.air.temperature_2m)+'°<em>aire</em></span><span>💨 '+num(d.air.wind_speed_10m)+'<em>km/h</em></span><span>☀️ '+num(d.air.uv_index)+'<em>UV</em></span></div>':'')+'<a class="cam'+(propia?'':' near')+'" href="'+url+'" target="_blank" rel="noopener">📷 '+(propia?'Ver cámara en vivo':'Cámara más cercana: '+camNombre)+'</a></article>';
+const paths={
+ sync:'M20 10a8 8 0 1 0-2 8M20 4v6h-6',
+ wave:'M2 8q3-3 6 0t6 0t7 0M2 13q3-3 6 0t6 0t7 0M2 18q3-3 6 0t6 0t7 0',
+ drop:'M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2ZM9 15q0 3 3 3',
+ temp:'M9 13V5a3 3 0 0 1 6 0v8a5 5 0 1 1-6 0M12 9v9M18 6h3M18 10h2',
+ wind:'M2 8h10a3 3 0 1 0-3-3M2 12h17a2 2 0 1 0-2-2M2 16h12a3 3 0 1 1-3 3',
+ sun:'M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
+ cam:'M2 6h13v12H2zM15 10l7-4v12l-7-4',
+ route:'M3 11L21 3l-8 18-2-8z',
+ heart:'M12 21L3 12C-2 4 8 0 12 7c4-7 14-3 9 5Z'
+};
+const icon=k=>'<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>';
+$('beachRefresh').innerHTML=icon('sync');
+const savedKey='floripa-playas-v1';
+let saved=new Set(),onlySaved=false;
+try{saved=new Set(JSON.parse(localStorage.getItem(savedKey)||'[]'))}catch{}
+function countSaved(){
+ $('savedOnly').textContent='Favoritas · '+saved.size;
+ $('savedOnly').setAttribute('aria-pressed',String(onlySaved));
+ $('allCoast').setAttribute('aria-pressed',String(!onlySaved));
 }
+function filterCoast(){
+ countSaved();
+ document.querySelectorAll('#beachList .zona').forEach(zone=>{
+  let total=0;
+  zone.querySelectorAll('.beach').forEach(card=>{
+   card.hidden=onlySaved&&!saved.has(card.querySelector('h2').textContent);
+   if(!card.hidden)total++;
+  });
+  zone.hidden=!total;
+  zone.querySelector('.count').textContent=total;
+  if(onlySaved&&total)zone.open=true;
+ });
+ $('emptySaved').hidden=!onlySaved||saved.size>0;
+}
+$('savedOnly').onclick=()=>{onlySaved=true;filterCoast()};
+$('allCoast').onclick=()=>{onlySaved=false;filterCoast()};
+$('beachList').addEventListener('click',e=>{
+ const btn=e.target.closest('.saveBeach');if(!btn)return;
+ const name=playas[btn.dataset.idx][0];
+ if(saved.has(name))saved.delete(name);else saved.add(name);
+ btn.setAttribute('aria-pressed',String(saved.has(name)));
+ try{localStorage.setItem(savedKey,JSON.stringify([...saved]))}catch{$('aguaStatus').textContent='Las favoritas solo durarán durante esta sesión.'}
+ filterCoast();
+});
+const thumbs={"jurere":"https://nmfatqfyzgyakrkwcpiz.supabase.co/storage/v1/object/public/camera-thumbs/jurere-internacional/1778440511020.webp","cachoeira":"https://nmfatqfyzgyakrkwcpiz.supabase.co/storage/v1/object/public/camera-thumbs/cachoeira-do-bom-jesus/1778547821446.webp","lagoinha":"https://nmfatqfyzgyakrkwcpiz.supabase.co/storage/v1/object/public/camera-thumbs/lagoinha-do-norte/1786058332935.webp","ingleses":"https://nmfatqfyzgyakrkwcpiz.supabase.co/storage/v1/object/public/camera-thumbs/praia-ingleses/1781227646841.webp","santinho":"https://nmfatqfyzgyakrkwcpiz.supabase.co/storage/v1/object/public/camera-thumbs/praia-do-santinho/1781830666480.webp","barra":"https://nmfatqfyzgyakrkwcpiz.supabase.co/storage/v1/object/public/camera-thumbs/barra-da-lagoa/1778442150976.webp","lagoa":"https://nmfatqfyzgyakrkwcpiz.supabase.co/storage/v1/object/public/camera-thumbs/rendeiras---lagoa-da-conceicao/1785419683705.webp","campeche":"https://nmfatqfyzgyakrkwcpiz.supabase.co/storage/v1/object/public/camera-thumbs/campeche/1778856059540.webp","santoantonio":"https://nmfatqfyzgyakrkwcpiz.supabase.co/storage/v1/object/public/camera-thumbs/santo-antonio-de-lisboa/1781489002879.webp","beiramar":"https://nmfatqfyzgyakrkwcpiz.supabase.co/storage/v1/object/public/camera-thumbs/trapiche-beira-mar-norte/1778439581559.webp"};
+const viewer=document.createElement('dialog');
+viewer.className='camViewer';
+viewer.setAttribute('aria-label','Ver cámara');
+document.body.append(viewer);
+viewer.addEventListener('close',()=>viewer.replaceChildren());
+$('beachList').addEventListener('click',e=>{
+ const play=e.target.closest('button[data-watch]');
+ if(!play)return;
+ const [url,name]=cams[play.dataset.watch];
+ viewer.innerHTML='<div><b>'+name+'</b><button aria-label="Cerrar cámara">×</button></div><iframe title="Cámara de '+name+'" allowfullscreen allow="fullscreen; autoplay" src="'+url+'"></iframe><a href="'+url+'" target="_blank" rel="noopener">Abrir en MaaxCam ↗</a>';
+ viewer.querySelector('button').onclick=()=>viewer.close();
+ viewer.showModal();
+});
+const photos={"Daniela":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/daniela","https://guiafloripa.com.br/wp-content/uploads/2019/11/praia-da-daniela-600x400.jpg"],"Praia do Forte":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/praia-do-forte","https://guiafloripa.com.br/wp-content/uploads/2020/01/praia-do-forte3-600x400.jpg"],"Jurerê Internacional":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/jurere-internacional","https://guiafloripa.com.br/wp-content/uploads/2020/12/jurere-internacional-600-7.jpg"],"Jurerê":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/jurere-tradicional","https://guiafloripa.com.br/wp-content/uploads/2020/11/jurere-600.jpg"],"Canajurê":["Visite Floripa","https://visitefloripa.com.br/o-que-ver/praia-de-canajure/","https://cms.visitefloripa.com.br/wp-content/uploads/2024/04/Praia-de-Canajure-1.jpeg"],"Canasvieiras":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/canasvieiras","https://guiafloripa.com.br/wp-content/uploads/2011/09/praia-de-canasvieiras-600x400.jpg"],"Cachoeira do Bom Jesus":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/cachoeira-do-bom-jesus","https://guiafloripa.com.br/wp-content/uploads/2019/11/praia-da-cachoeira-do-bom-jesus-600x400.jpg"],"Ponta das Canas":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/ponta-das-canas","https://guiafloripa.com.br/wp-content/uploads/2020/01/ponta-das-canas3-600x400.jpg"],"Lagoinha do Norte":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/lagoinha","https://guiafloripa.com.br/wp-content/uploads/2019/11/praia-da-lagoinha-600x400.jpg"],"Praia Brava":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/praia-brava","https://guiafloripa.com.br/wp-content/uploads/2020/01/praia-brava-floripa-600x400.jpg"],"Ingleses":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/ingleses","https://guiafloripa.com.br/wp-content/uploads/2020/06/praia-dos-ingleses-dunas2-600x400.jpg"],"Santinho":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/praia-do-santinho","https://guiafloripa.com.br/wp-content/uploads/2019/11/praia-do-santinho2-600x400.jpg"],"Moçambique":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/praia-mocambique","https://guiafloripa.com.br/wp-content/uploads/2019/12/praia-do-mocambique-600x400.jpg"],"Barra da Lagoa":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/barra-da-lagoa","https://guiafloripa.com.br/wp-content/uploads/2010/08/praia-da-barra-da-lagoa4-600x400.jpg"],"Galheta":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/galheta","https://guiafloripa.com.br/wp-content/uploads/2019/11/praia-da-galheta-600x400.jpg"],"Praia Mole":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/praia-mole","https://guiafloripa.com.br/wp-content/uploads/2020/01/praia-mole-600x400.jpg"],"Joaquina":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/joaquina","https://guiafloripa.com.br/wp-content/uploads/2010/07/praia-da-joaquina-600x400.jpg"],"Lagoa da Conceição":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/lagoa-da-conceicao","https://guiafloripa.com.br/wp-content/uploads/2019/12/lagoa-da-conceicao2-600x400.jpg"],"Campeche":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/campeche","https://guiafloripa.com.br/wp-content/uploads/2020/02/dunas-do-campeche-600x400.jpg"],"Morro das Pedras":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/morro-das-pedras","https://guiafloripa.com.br/wp-content/uploads/2013/09/praia-do-morro-das-pedras-600x400.jpg"],"Armação":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/praia-da-armacao","https://guiafloripa.com.br/wp-content/uploads/2010/07/praia-da-armacao-drone2-600x400.jpg"],"Matadeiro":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/praia-matadeiro","https://guiafloripa.com.br/wp-content/uploads/2010/08/praia-do-matadeiro2-600x400.jpg"],"Lagoinha do Leste":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/lagoinha-do-leste","https://guiafloripa.com.br/wp-content/uploads/2019/12/lleste1g.jpeg"],"Pântano do Sul":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/pantano-do-sul","https://guiafloripa.com.br/wp-content/uploads/2020/02/pantano-do-sul-aerea-600x400.jpg"],"Solidão":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/praia-da-solidao","https://guiafloripa.com.br/wp-content/uploads/2020/05/praia-da-solidao-floripa2-600x400.jpg"],"Lagoa do Peri":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/morro-das-pedras/pontos-turisticos/lagoa-do-peri","https://guiafloripa.com.br/wp-content/uploads/2011/08/lag.jpg"],"Ribeirão da Ilha":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/ribeirao-da-ilha","https://guiafloripa.com.br/wp-content/uploads/2020/05/ribeirao-da-ilha-praia3-600x400.jpg"],"Tapera":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/tapera","https://guiafloripa.com.br/wp-content/uploads/2020/05/praia-da-tapera-600x400.jpg"],"Base Aérea":["Localtour","https://localtour.com.br/caiacanga-mirim/","https://localtour.com.br/wp-content/uploads/2026/09/praia-caiacangamirim-1.webp"],"Caiacangaçu":["Carimbo de Viagem","https://carimbodeviagem.com.br/floripa/missao-todas-as-praias-de-floripa/ribeirao-da-ilha/","https://carimbodeviagem.com.br/wp-content/uploads/2026/06/Caiacangacu-2-1024x768.jpg"],"Santo Antônio de Lisboa":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/santo-antonio-de-lisboa","https://guiafloripa.com.br/wp-content/uploads/2020/01/santo-antonio-de-lisboa2-600x400.jpg"],"Sambaqui":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/sambaqui","https://guiafloripa.com.br/wp-content/uploads/2020/01/praia-do-sambaqui-600x400.jpg"],"Cacupé":["Guia Floripa","https://guiafloripa.com.br/turismo/praias/cacupe","https://guiafloripa.com.br/wp-content/uploads/2010/08/praia-do-cacupe-600x400.jpg"],"Beira-Mar Norte":["MaaxCam","https://maaxcam.com.br/camera/trapiche-beira-mar-norte","https://nmfatqfyzgyakrkwcpiz.supabase.co/storage/v1/object/public/camera-thumbs/trapiche-beira-mar-norte/1778439581559.webp"],"José Mendes":["IHGSC · Archivo","https://ihgsc.org/acervo-fotografico/paisagem-litoranea-do-bairro-jose-mendes/","https://ihgsc.org/wp-content/uploads/tainacan-items/1239/65643/IHG-FOT-0929-FRENTE-scaled.jpg"],"Itaguaçu":["Carimbo de Viagem","https://carimbodeviagem.com.br/floripa/missao-todas-as-praias-de-floripa/praias-do-continente/","https://carimbodeviagem.com.br/wp-content/uploads/2026/02/Itaguacu-2-1024x768.jpg"],"Bom Abrigo":["Carimbo de Viagem","https://carimbodeviagem.com.br/floripa/missao-todas-as-praias-de-floripa/praias-do-continente/","https://carimbodeviagem.com.br/wp-content/uploads/2026/02/Bom-Abrigo-2-1024x768.jpg"],"Praia do Meio":["Carimbo de Viagem","https://carimbodeviagem.com.br/floripa/missao-todas-as-praias-de-floripa/praias-do-continente/","https://carimbodeviagem.com.br/wp-content/uploads/2026/02/Praia-do-Meio-3-1024x768.jpg"],"Saudade":["Carimbo de Viagem","https://carimbodeviagem.com.br/floripa/missao-todas-as-praias-de-floripa/praias-do-continente/","https://carimbodeviagem.com.br/wp-content/uploads/2026/02/Praia-da-Saudade-2-1024x768.jpg"],"Balneário":["Carimbo de Viagem","https://carimbodeviagem.com.br/floripa/missao-todas-as-praias-de-floripa/praias-do-continente/","https://carimbodeviagem.com.br/wp-content/uploads/2026/02/Praia-Balneario-Estreito-2-1024x768.jpg"],"Jardim Atlântico":["Vista desde Brisamar","https://brisamarsuitehotel.com.br/","https://cdn-hweb.hsystem.com.br/5a5fa6cac19a3f2ef05dae36/463f7a772c5b4322830762127fe2fccb.jpg"],"Palmeiras":["Carimbo de Viagem","https://carimbodeviagem.com.br/floripa/missao-todas-as-praias-de-floripa/praias-do-continente/","https://carimbodeviagem.com.br/wp-content/uploads/2026/02/Praia-das-Palmeiras-2-1024x768.jpg"]};
+function beachCover(i){
+ const [n,,,zone,desc,,c,own]=playas[i];
+ const [credit,page,photo]=photos[n];
+ return '<div class="panorama"><img loading="lazy" referrerpolicy="no-referrer" src="'+photo+'" alt=""><a class="sourcePhoto" href="'+page+'" target="_blank" rel="noopener">Foto · '+credit+'</a>'+
+ '<div class="caption"><span>'+zonas[zone].split(' ').slice(1).join(' ')+'  /  FLORIPA</span><h2>'+n+'</h2><small>'+desc+'</small></div>'+
+ '<button class="saveBeach" data-idx="'+i+'" aria-label="Favorita, '+n+'" aria-pressed="'+saved.has(n)+'">'+icon('heart')+'</button></div>';
+}
+function liveLink(c,own){
+ const [url,name]=cams[c],embed=url.includes('maaxcam.com.br'),tag=embed?'button':'a';
+ return '<'+tag+' class="watchStrip" '+(embed?'data-watch="'+c+'"':'target="_blank" rel="noopener" href="'+url+'"')+'>'+
+ '<span class="mini">'+(!own&&thumbs[c]?'<img loading="lazy" alt="" src="'+thumbs[c]+'">':'')+'<i>▶</i></span><span><b>'+(own?'Ver cámara':'Cámara cercana')+'</b><small>'+name+'</small></span></'+tag+'>';
+}
+
+$('beachList').addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
+
+function tarjeta(i){
+ const [n,,,,desc,,c,propia]=playas[i],d=data?.[i],[url,camNombre]=cams[c];
+ const destination=encodeURIComponent(n+', Florianópolis, Santa Catarina, Brasil');
+ const metric=(key,title,v,unit,dec=0)=>'<span>'+icon(key)+'<b>'+(Number.isFinite(v)?num(v,dec)+unit:'—')+'</b><em>'+title+'</em></span>';
+ return '<article class="beach">'+beachCover(i)+
+ (aptitud(i)||'<div class="apt sin">Sin datos de calidad del agua</div>')+
+ '<div class="stats">'+metric('wave','Olas',d?.sea.wave_height,' m',1)+metric('drop','Agua',d?.sea.sea_surface_temperature,'°')+metric('temp','Aire',d?.air.temperature_2m,'°')+metric('wind','Viento',d?.air.wind_speed_10m,' km/h')+metric('sun','UV',d?.air.uv_index,'')+'</div>'+
+ '<div class="beachLinks">'+liveLink(c,propia)+'<a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;destination='+destination+'">'+icon('route')+'Cómo llegar</a></div>'+
+ '</article>';
+}
+
 let userMoved=false; for(const type of ['wheel','touchmove','keydown'])window.addEventListener(type,()=>{userMoved=true},{passive:true}); function showBeach(name){userMoved=false;
  const card=[...$('beachList').querySelectorAll('.beach')].find(c=>c.querySelector('h2').textContent===name);
- if(!card)return;
+ if(!card)return;if(onlySaved){onlySaved=false;filterCoast()}
  card.closest('details').open=true;
  card.tabIndex=-1;
  card.focus({preventScroll:true});
@@ -104,8 +186,8 @@ const keep=current && !document.getElementById('beaches').hidden && !userMoved;
 const abiertas=[...document.querySelectorAll('#beachList details[open]')].map(x=>x.dataset.z);
 $('beachList').innerHTML=zonas.map((z,zi)=>{const idx=playas.map((p,i)=>p[3]===zi?i:-1).filter(i=>i>=0);
 const ok=agua?idx.filter(i=>/class="apt ok/.test(aptitud(i))).length:null;
-return '<details class="zona" data-z="'+zi+'"'+(abiertas.includes(String(zi))||(!abiertas.length&&zi<2)?' open':'')+'><summary>'+z+' <span class="count">'+idx.length+'</span>'+(ok!==null?'<small class="zok">✅ '+ok+(ok===1?' apta':' aptas')+'</small>':'')+'</summary>'+idx.map(tarjeta).join('')+'</details>'}).join('');
-if(keep)showBeach(current.querySelector('h2').textContent);
+return '<details class="zona" data-z="'+zi+'"'+(abiertas.includes(String(zi))||(!abiertas.length&&zi<2)?' open':'')+'><summary>'+z.slice(z.indexOf(' ')+1)+' <span class="count">'+idx.length+'</span>'+'</summary>'+idx.map(tarjeta).join('')+'</details>'}).join('');
+filterCoast();if(keep)showBeach(current.querySelector('h2').textContent);
 }
 async function get(url){
 const res=await fetch(url,{signal:AbortSignal.timeout(10000)});
@@ -148,18 +230,18 @@ window.updateCoast=updateCoast;
 async function load(force){
 if(force||!agua)cargarAgua();
 if(loading||(!force&&data&&Date.now()-at<1800000))return;
-loading=true;updateCoast();$('beachStatus').textContent='Actualizando…';
+loading=true;$('beachRefresh').disabled=true;updateCoast();$('beachStatus').textContent='Actualizando…';
 const where='latitude='+playas.map(p=>p[1])+'&longitude='+playas.map(p=>p[2])+'&timezone=America%2FSao_Paulo&current=';
 try{
 const results=await Promise.allSettled([get('https://marine-api.open-meteo.com/v1/marine?'+where+'wave_height,sea_surface_temperature'),get('https://api.open-meteo.com/v1/forecast?'+where+'temperature_2m,wind_speed_10m,uv_index,weather_code,precipitation')]);
 const [sea,air]=results.map(r=>r.status==='fulfilled'?r.value:null);
 if(!sea&&!air)throw Error(results.some(r=>r.reason?.message==='limit')?'limit':'');
 data=playas.map((p,i)=>({sea:sea?.[i]||{},air:air?.[i]||{}}));at=Date.now();
-$('beachStatus').textContent='Consultado a las '+new Date(at).toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'})+'.'+(!sea?' Faltan los datos del mar.':!air?' Faltan los datos del clima.':'');
+$('beachStatus').textContent='Última consulta · '+new Date(at).toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Sao_Paulo'})+(!sea?' Faltan los datos del mar.':!air?' Faltan los datos del clima.':'');
 }catch(e){
 $('beachStatus').textContent=e.message==='limit'?'El servicio de datos llegó a su límite diario. Intenta más tarde; las cámaras siguen funcionando.':data?'No se pudo actualizar. Ves los últimos datos consultados a las '+new Date(at).toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'})+'.':'No se pudieron cargar las condiciones. Revisa tu internet.';
 }
-loading=false;draw();updateCoast();
+loading=false;$('beachRefresh').disabled=false;draw();updateCoast();
 }
 draw();
 $('beachRefresh').onclick=()=>load(true);
@@ -169,3 +251,4 @@ window.addEventListener('online',resume);
 document.addEventListener('visibilitychange',resume);
 setInterval(resume,60000);
 })();
+

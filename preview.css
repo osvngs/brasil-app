@@ -54,4 +54,92 @@ header button,#editBudget,#swap{display:grid;place-items:center;width:38px!impor
 #home .spot strong{max-width:86%;line-height:1.15;margin:7px 0}
 #weather{text-shadow:0 1px 3px #003c47}
 
+.beach .route{display:block;margin-top:10px;border:1px solid var(--accent);border-radius:14px;padding:12px;text-align:center;color:var(--accent);font-weight:650;text-decoration:none}.route:hover{background:var(--bg)}
+body[data-view=beaches] h1{margin:0;font-size:32px}
+.refreshLine,.beachHead,.pills,.beachLinks,.beachLinks a{display:flex;align-items:center;gap:8px}
+.refreshLine{color:var(--muted);font-size:13px;margin:-4px 0 4px;gap:2px}
+#beachRefresh,.saveBeach{background:transparent;display:grid;place-items:center;border:0;padding:0;width:42px;height:42px;min-height:42px;color:var(--accent);flex:none}
+#beachRefresh:disabled svg{animation:turn 1s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.saveBeach[aria-pressed=true] svg{color:#e15b68;fill:currentColor}
+#beachRefresh:hover,.saveBeach:hover{background:var(--bg);border-radius:50%}
+.care{margin:0 0 16px;background:transparent}
+.care summary{font-size:14px;padding:8px 0}
+.pills button{font-size:13px;border:1px solid var(--line);color:var(--muted);background:var(--panel);padding:8px 16px;border-radius:30px;width:auto;min-height:36px}
+.pills button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+#aguaStatus:empty{display:none}
+#beachList .zona{border:none;margin:8px 0}
+#beachList summary{padding:8px 3px;background:none;box-shadow:none;font-size:18px}
+#beachList .count{background:transparent;color:var(--muted);font-size:13px;padding:0}
+.zona article.beach{padding:16px 18px;margin:0 0 15px;border-radius:22px;box-shadow:0 3px 12px #002d2406}
+.beachHead{justify-content:space-between}
+.beachHead h2{font-size:22px;letter-spacing:-.7px;line-height:1.2}
+.beachHead small,.nearby{font-size:13px;color:var(--muted)}
+.beach .apt{font-size:13px;line-height:1.4;padding:9px 12px;border-radius:12px}
+.beach .apt small{font-size:12px;opacity:1}
+[data-theme=dark] .apt.ok{background:#143f35;color:#adf0ca}
+[data-theme=dark] .apt.no{background:#49262b;color:#ffc6c6}
+[data-theme=dark] .apt.parcial{background:#463524;color:#ffdc98}
+.beach .stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:17px -6px}
+.beach .stats span{padding:0;background:none;border-radius:0;font-size:13px}
+.beach .stats span+span{border-left:1px solid var(--line)}
+.beach .stats svg{display:block;margin:0 auto 5px;color:var(--accent)}
+.beachLinks a{flex:1;justify-content:center;text-decoration:none;background:var(--bg);color:var(--accent);border-radius:12px;min-height:44px;font-size:13px;font-weight:650;text-align:center;padding:0 4px}
+.beachLinks a:last-child{background:var(--accent);color:var(--bg)}
+.nearby{display:block;margin-top:7px;font-size:11px}
+@media(max-width:405px){.zona article.beach{padding:14px 12px}.beach .stats span,.beachLinks a{font-size:11px}.beachLinks a{gap:4px}}
+@media(min-width:440px){body[data-view=beaches] h1{float:left}.refreshLine{justify-content:flex-end;margin:3px 0 10px}.care{clear:both}}
+.zona article.beach{overflow:hidden;--pad:18px}
+.beach .cameraTile{position:relative;display:block;width:calc(100% + 2 * var(--pad));margin:-16px calc(-1 * var(--pad)) 14px;aspect-ratio:2.45;min-height:150px;border:0;background:#125465 url(costa.svg) center/cover;border-radius:0;isolation:isolate;color:#fff;overflow:hidden;text-align:left}
+.cameraTile img,.cameraTile:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cameraTile:before{content:"";z-index:-1;background:linear-gradient(#001b3233,transparent 44%,#00141cda)}
+.camLabel,.camTitle,.playMark{position:absolute;display:flex;align-items:center;gap:6px}
+.camLabel{top:12px;left:14px;font-size:11px;padding:5px 10px;background:#06212ad6;border-radius:30px;font-weight:650}
+.camLabel svg{width:15px;height:15px}
+.camTitle{bottom:12px;left:16px;right:12px;font-size:14px;font-weight:650;line-height:1.2}
+.playMark{top:50%;left:50%;transform:translate(-50%,-50%);justify-content:center;background:#ffffffed;color:#075449;width:48px;height:48px;border-radius:50%;font-size:19px;padding-left:3px;box-shadow:0 3px 20px #0004}
+.cameraTile:hover .playMark{background:#bdeee0}
+.camViewer{width:min(96vw,880px);max-width:96vw;background:var(--panel);color:var(--ink);border:none;border-radius:20px;padding:0;overflow:hidden}
+.camViewer::backdrop{background:#021616bf}
+.camViewer>div{display:flex;align-items:center;justify-content:space-between;padding:6px 15px}
+.camViewer button{width:42px;font-size:26px;background:none;color:inherit;padding:0}
+.camViewer iframe{border:none;width:100%;height:calc(88dvh - 120px);display:block;background:#102a30}
+.camViewer a{display:block;text-align:center;padding:13px}
+@media(max-width:405px){.zona article.beach{--pad:12px}.beach .cameraTile{margin-top:-14px}}
+#beachList .beach{padding:0;box-shadow:0 7px 24px #041f2910;border-radius:24px;--zone:#94f1d6}
+[data-z="1"] .beach{--zone:#a7dfff!important}
+[data-z="2"] .beach{--zone:#ffd595!important}
+[data-z="3"] .beach{--zone:#ffbbb2!important}
+[data-z="4"] .beach{--zone:#d1c6ff!important}
+.panorama{position:relative;isolation:isolate;display:flex;align-items:flex-end;padding:20px;min-height:196px;background:#104858 url(costa.svg) center/cover;color:white}
+.panorama>img,.postcard,.panorama:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.panorama:after{content:"";z-index:-1;background:linear-gradient(55deg,#002430f5 2%,#00233599 38%,transparent 72%),linear-gradient(0deg,#002b3766,transparent 70%)}
+.caption span{display:inline-block;background:var(--zone);color:#112f36;letter-spacing:1.5px;text-transform:uppercase;font-size:10px;font-weight:800;padding:5px 10px;border-radius:7px}
+.caption h2{font-size:clamp(27px,6vw,34px);color:#fff;line-height:1.04;letter-spacing:-1.3px;margin:9px 0 4px;text-wrap:balance}
+.caption small{color:#f5ffff;font-weight:500;text-shadow:0 1px 4px #123}
+.panorama .saveBeach{position:absolute;right:14px;top:14px;border-radius:50%;background:#fff;color:#184640;box-shadow:0 3px 12px #00223228}
+.panorama .saveBeach:hover{background:#f0fffa}
+.beach .apt{margin:15px 16px 0;border-radius:12px;padding:10px 13px}
+.beach .apt b:before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:currentColor}
+.beach .stats{margin:15px 10px}
+.beach .stats b{font-size:15px;letter-spacing:-.4px}
+.beach .stats span:first-child svg,.beach .stats span:nth-child(2) svg{color:#359cdd}
+.beach .stats span:nth-child(3) svg{color:#ef8454}
+.beach .stats span:last-child svg{color:#e6a119}
+.beach .beachLinks{margin:0 15px;padding:13px 0 15px;border-top:1px solid var(--line)}
+.beachLinks .watchStrip{display:flex;align-items:center;gap:9px;flex:1;min-width:0;background:none;text-align:left;color:var(--ink);padding:0;border:0;justify-content:flex-start}
+.watchStrip small,.watchStrip b{display:block;font-size:12px;line-height:1.35}
+.watchStrip small{font-weight:400;color:var(--muted);margin-top:2px}
+.mini{display:grid;place-items:center;position:relative;width:62px;height:45px;border-radius:12px;overflow:hidden;background:var(--bg);flex:none}
+.mini img{position:absolute;width:100%;height:100%;object-fit:cover}
+.mini i{position:relative;background:white;color:#006556;border-radius:50%;width:26px;line-height:26px;text-align:center;font-style:normal;font-size:11px;box-shadow:0 2px 10px #00232033}
+.beachLinks a:last-child{flex:none;padding:0 15px;border-radius:24px}
+@media(max-width:420px){.beach .stats b{font-size:12px}.mini{width:42px}.beachLinks a:last-child{padding:0 10px}.watchStrip small,.watchStrip b{font-size:11px}.panorama{padding:16px;min-height:175px}.beach .beachLinks{margin:0 10px}}
+
+.beach .panorama{background:#104858}
+.sourcePhoto{position:absolute;top:12px;left:14px;color:#fff!important;font-size:10px;line-height:22px;padding:0 8px;background:#001e2bb8;border-radius:8px;text-decoration:none}
+.sourcePhoto:hover{text-decoration:underline}
+.panorama:after{background:linear-gradient(0deg,#001827d9,transparent 78%),linear-gradient(45deg,#00253577,transparent 70%)}
+.panorama img[src$="/lag.jpg"]{object-position:50% 80%}
+
 #offline{display:block;margin:12px 5px;color:var(--muted);font-size:12px}
