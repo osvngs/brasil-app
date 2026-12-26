@@ -14,7 +14,7 @@ function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{alert(
 function table(rows,left,right){return '<table><thead><tr><th>'+left+'</th><th>'+right+'</th></tr></thead><tbody>'+rows.map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>').join('')+'</tbody></table>'}
 function page(id){document.body.dataset.view=id;if(window.speechSynthesis)speechSynthesis.cancel();if(typeof stopAll==='function'&&window.speechSynthesis)speechSynthesis.cancel();for(const view in sections){$(view).hidden=view!==id;document.querySelector('[data-page="'+view+'"]').setAttribute('aria-current',view===id?'page':'false')}$('heading').textContent=sections[id][0];window.scrollTo(0,0);if(id==='beaches')loadBeaches()}
 for(const [id,[label,icon]] of Object.entries(sections)){let b=document.createElement('button');b.dataset.page=id;b.innerHTML='<span aria-hidden="true">'+ico(id)+'</span>'+label;b.onclick=()=>page(id);document.querySelector('nav').append(b)}
-function converted(){const v=$('amount').valueAsNumber;$('converted').textContent=!rate()?'Ingresa la tasa en CLP':!Number.isFinite(v)||v<0?'—':$('from').value==='BRL'?clp(v*rate()):brl(v/rate())}
+function converted(){const v=parseAmount($('amount').value,$('from').value==='BRL');$('converted').textContent=!rate()?'Ingresa la tasa en CLP':!Number.isFinite(v)?'—':$('from').value==='BRL'?clp(v*rate()):brl(v/rate())}
 function render(){
 const total=state.expenses.reduce((sum,e)=>sum+e.clp,0),balance=state.budget-total;
 const days=Math.max(0,Math.min(11,1+(Date.parse('2027-01-28')-Date.parse(today()))/86400000)),pct=100*total/state.budget;
