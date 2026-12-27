@@ -2,6 +2,7 @@
 (()=>{
 const $=id=>document.getElementById(id);
 // Cámaras públicas verificadas (diciembre 2026). Algunas pueden estar fuera de línea.
+const paidCams={brava:'brava-florianopolis',morro:'morro-das-pedras',armacao:'armacao'};
 const cams={
 jurere:['https://maaxcam.com.br/camera/jurere-internacional','Jurerê Internacional'],
 cachoeira:['https://maaxcam.com.br/camera/cachoeira-do-bom-jesus','Cachoeira do Bom Jesus'],
@@ -10,56 +11,56 @@ ingleses:['https://maaxcam.com.br/camera/praia-ingleses','Ingleses'],
 santinho:['https://maaxcam.com.br/camera/praia-do-santinho','Santinho (a veces fuera de línea)'],
 barra:['https://maaxcam.com.br/camera/barra-da-lagoa','Barra da Lagoa'],
 mole:['https://maaxcam.com.br/camera/praia-mole','Praia Mole'],
-joaquina:['https://www.deolhonomar.com.br/boletins/selecionar/1','Joaquina (cámara y boletín de olas)'],
-lagoa:['https://maaxcam.com.br/camera/rendeiras---lagoa-da-conceicao','Lagoa da Conceição (Rendeiras)'],
+joaquina:['https://www.deolhonomar.com.br/boletins/fullscreen/1','Joaquina'],
+lagoa:['https://maaxcam.com.br/camera/rendeiras---lagoa-da-conceicao','Rendeiras · Lagoa da Conceição'],
 campeche:['https://maaxcam.com.br/camera/campeche','Campeche'],
 santoantonio:['https://maaxcam.com.br/camera/santo-antonio-de-lisboa','Santo Antônio de Lisboa (a veces fuera de línea)'],
 beiramar:['https://maaxcam.com.br/camera/trapiche-beira-mar-norte','Beira-Mar Norte (trapiche)']};
 const zonas=['🌅 Norte','🌊 Este','🏝️ Sur','⛵ Bahía norte','🏙️ Centro y continente'];
-// [nombre, lat, lon, zona, descripción, nombre(s) IMA, cámara propia o más cercana, ¿es propia?]
+// [nombre, lat, lon, zona, descripción, nombre(s) IMA, cámara local o null, acceso a cámara local]
 const playas=[
-['Daniela',-27.452,-48.535,0,'Muy calmada, ideal con niños','daniela','jurere',0],
-['Praia do Forte',-27.437,-48.521,0,'Tranquila, junto al fuerte histórico','forte','jurere',0],
+['Daniela',-27.452,-48.535,0,'Muy calmada, ideal con niños','daniela',null,0],
+['Praia do Forte',-27.437,-48.521,0,'Tranquila, junto al fuerte histórico','forte',null,0],
 ['Jurerê Internacional',-27.436,-48.498,0,'Exclusiva, beach clubs','jurere internacional','jurere',1],
-['Jurerê',-27.441,-48.487,0,'Tradicional y familiar','jurere','jurere',0],
-['Canajurê',-27.431,-48.473,0,'Pequeña y tranquila','canajure','jurere',0],
-['Canasvieiras',-27.428,-48.462,0,'Familiar, muchos servicios','canasvieiras','cachoeira',0],
+['Jurerê',-27.441,-48.487,0,'Tradicional y familiar','jurere',null,0],
+['Canajurê',-27.431,-48.473,0,'Pequeña y tranquila','canajure',null,0],
+['Canasvieiras',-27.428,-48.462,0,'Familiar, muchos servicios','canasvieiras',null,0],
 ['Cachoeira do Bom Jesus',-27.421,-48.430,0,'Tranquila','cachoeira do bom jesus','cachoeira',1],
-['Ponta das Canas',-27.398,-48.430,0,'Calmada, con barcos','ponta das canas','lagoinha',0],
+['Ponta das Canas',-27.398,-48.430,0,'Calmada, con barcos','ponta das canas',null,0],
 ['Lagoinha do Norte',-27.389,-48.421,0,'Pequeña y cristalina','lagoinha do norte','lagoinha',1],
-['Praia Brava',-27.398,-48.413,0,'Olas fuertes, gente joven','brava','lagoinha',0],
+['Praia Brava',-27.398,-48.413,0,'Olas fuertes, gente joven','brava','brava',0],
 ['Ingleses',-27.434,-48.393,0,'Grande y con servicios','ingleses','ingleses',1],
 ['Santinho',-27.461,-48.377,0,'Olas, surf y petroglifos','santinho','santinho',1],
-['Moçambique',-27.510,-48.405,1,'Larga y salvaje, olas fuertes','mocambique','barra',0],
+['Moçambique',-27.510,-48.405,1,'Larga y salvaje, olas fuertes','mocambique',null,0],
 ['Barra da Lagoa',-27.574,-48.423,1,'Pueblo de pescadores','barra da lagoa','barra',1],
-['Galheta',-27.594,-48.428,1,'Naturista, acceso por sendero','galheta','mole',0],
+['Galheta',-27.594,-48.428,1,'Naturista, acceso por sendero','galheta',null,0],
 ['Praia Mole',-27.602,-48.432,1,'Olas fuertes, ambiente joven','mole','mole',1],
 ['Joaquina',-27.629,-48.447,1,'Surf y dunas','joaquina','joaquina',1],
 ['Lagoa da Conceição',-27.597,-48.470,1,'Laguna, deportes de agua','lagoa da conceicao','lagoa',1],
 ['Campeche',-27.680,-48.478,2,'Olas, vista a la isla','campeche','campeche',1],
-['Morro das Pedras',-27.716,-48.505,2,'Olas fuertes, poco baño','morro das pedras','campeche',0],
-['Armação',-27.747,-48.505,2,'Pescadores, barcos a Ilha do Campeche','armacao do pantano do sul','campeche',0],
-['Matadeiro',-27.755,-48.497,2,'Pequeña, se llega caminando','matadouro','campeche',0],
-['Lagoinha do Leste',-27.775,-48.487,2,'Paradisíaca, solo por sendero','lagoinha do leste','campeche',0],
-['Pântano do Sul',-27.780,-48.508,2,'Pescadores y mariscos','pantano do sul','campeche',0],
-['Solidão',-27.796,-48.530,2,'Tranquila y aislada','solidao','campeche',0],
-['Lagoa do Peri',-27.728,-48.520,2,'Laguna de agua dulce','lagoa do peri','campeche',0],
-['Ribeirão da Ilha',-27.712,-48.565,2,'Colonial, ostras','ribeirao da ilha','campeche',0],
-['Tapera',-27.680,-48.560,2,'De barrio, aguas calmas','tapera','campeche',0],
-['Base Aérea',-27.668,-48.553,2,'Junto a la base aérea','base aerea','campeche',0],
-['Caiacangaçu',-27.735,-48.565,2,'Pequeña, en el sur de la bahía','caiacangacu','campeche',0],
+['Morro das Pedras',-27.716,-48.505,2,'Olas fuertes, poco baño','morro das pedras','morro',0],
+['Armação',-27.747,-48.505,2,'Pescadores, barcos a Ilha do Campeche','armacao do pantano do sul','armacao',0],
+['Matadeiro',-27.755,-48.497,2,'Pequeña, se llega caminando','matadouro',null,0],
+['Lagoinha do Leste',-27.775,-48.487,2,'Paradisíaca, solo por sendero','lagoinha do leste',null,0],
+['Pântano do Sul',-27.780,-48.508,2,'Pescadores y mariscos','pantano do sul',null,0],
+['Solidão',-27.796,-48.530,2,'Tranquila y aislada','solidao',null,0],
+['Lagoa do Peri',-27.728,-48.520,2,'Laguna de agua dulce','lagoa do peri',null,0],
+['Ribeirão da Ilha',-27.712,-48.565,2,'Colonial, ostras','ribeirao da ilha',null,0],
+['Tapera',-27.680,-48.560,2,'De barrio, aguas calmas','tapera',null,0],
+['Base Aérea',-27.668,-48.553,2,'Junto a la base aérea','base aerea',null,0],
+['Caiacangaçu',-27.735,-48.565,2,'Pequeña, en el sur de la bahía','caiacangacu',null,0],
 ['Santo Antônio de Lisboa',-27.508,-48.520,3,'Atardecer y ostras','santo antonio de lisboa','santoantonio',1],
-['Sambaqui',-27.494,-48.530,3,'Tranquila, atardeceres','sambaqui','santoantonio',0],
-['Cacupé',-27.540,-48.522,3,'Pequeña, aguas calmas','cacupe','santoantonio',0],
+['Sambaqui',-27.494,-48.530,3,'Tranquila, atardeceres','sambaqui',null,0],
+['Cacupé',-27.540,-48.522,3,'Pequeña, aguas calmas','cacupe',null,0],
 ['Beira-Mar Norte',-27.584,-48.545,4,'Costanera del centro','beira-mar norte','beiramar',1],
-['José Mendes',-27.610,-48.552,4,'Urbana, al sur del centro','jose mendes','beiramar',0],
-['Itaguaçu',-27.613,-48.590,4,'Continente, piedras y atardecer','itaguacu','beiramar',0],
-['Bom Abrigo',-27.605,-48.584,4,'Continente, urbana','bom abrigo','beiramar',0],
-['Praia do Meio',-27.600,-48.582,4,'Continente, Coqueiros','meio','beiramar',0],
-['Saudade',-27.598,-48.580,4,'Continente, Coqueiros','saudade','beiramar',0],
-['Balneário',-27.595,-48.578,4,'Continente, Estreito','balneario','beiramar',0],
-['Jardim Atlântico',-27.590,-48.590,4,'Continente','jardim atlantico','beiramar',0],
-['Palmeiras',-27.603,-48.586,4,'Continente, Coqueiros','palmeiras','beiramar',0]];
+['José Mendes',-27.610,-48.552,4,'Urbana, al sur del centro','jose mendes',null,0],
+['Itaguaçu',-27.613,-48.590,4,'Continente, piedras y atardecer','itaguacu',null,0],
+['Bom Abrigo',-27.605,-48.584,4,'Continente, urbana','bom abrigo',null,0],
+['Praia do Meio',-27.600,-48.582,4,'Continente, Coqueiros','meio',null,0],
+['Saudade',-27.598,-48.580,4,'Continente, Coqueiros','saudade',null,0],
+['Balneário',-27.595,-48.578,4,'Continente, Estreito','balneario',null,0],
+['Jardim Atlântico',-27.590,-48.590,4,'Continente','jardim atlantico',null,0],
+['Palmeiras',-27.603,-48.586,4,'Continente, Coqueiros','palmeiras',null,0]];
 const num=(v,d=0)=>Number.isFinite(v)?v.toLocaleString('es-CL',{maximumFractionDigits:d,minimumFractionDigits:d}):'—';
 let data=null,at=0,loading=false,agua=null;
 const norm=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ').trim();
@@ -106,19 +107,30 @@ function countSaved(){
  $('savedOnly').setAttribute('aria-pressed',String(onlySaved));
  $('allCoast').setAttribute('aria-pressed',String(!onlySaved));
 }
+const search=$('findCoast'),kind=$('kind');
+function clearCoast(){search.value='';kind.value='';onlySaved=false;filterCoast()}
+search.oninput=filterCoast;
+kind.onchange=filterCoast;
+$('clearCoast').onclick=clearCoast;
 function filterCoast(){
+ const q=norm(search.value),type=kind.value;
+ let matches=0;
+ $('clearCoast').hidden=!q&&!type&&!onlySaved;
  countSaved();
  document.querySelectorAll('#beachList .zona').forEach(zone=>{
   let total=0;
   zone.querySelectorAll('.beach').forEach(card=>{
-   card.hidden=onlySaved&&!saved.has(card.querySelector('h2').textContent);
+   const [name,,,z,desc,,key,own]=playas[card.querySelector('.saveBeach').dataset.idx];
+   const tags={surf:/surf|olas/i.test(desc),family:/familiar|niños/i.test(desc),walk:/sendero|caminando/i.test(desc),cam:!!own,paid:!!paidCams[key],lake:/laguna/i.test(desc)};
+   card.hidden=(onlySaved&&!saved.has(name))||!norm(name+' '+zonas[z].split(' ').slice(1).join(' ')).includes(q)||(type&&!tags[type]);
    if(!card.hidden)total++;
   });
   zone.hidden=!total;
   zone.querySelector('.count').textContent=total;
-  if(onlySaved&&total)zone.open=true;
+  matches+=total;if((onlySaved||q||type)&&total)zone.open=true;
  });
- $('emptySaved').hidden=!onlySaved||saved.size>0;
+ $('emptySaved').hidden=matches>0;
+ $('emptySaved').textContent=onlySaved&&!saved.size?'Toca el corazón de una playa para guardarla aquí.':'No hay playas con esos filtros. Prueba con otra zona o pulsa Limpiar.';
 }
 $('savedOnly').onclick=()=>{onlySaved=true;filterCoast()};
 $('allCoast').onclick=()=>{onlySaved=false;filterCoast()};
@@ -130,7 +142,6 @@ $('beachList').addEventListener('click',e=>{
  try{localStorage.setItem(savedKey,JSON.stringify([...saved]))}catch{$('aguaStatus').textContent='Las favoritas solo durarán durante esta sesión.'}
  filterCoast();
 });
-const thumbs={"jurere":"https://nmfatqfyzgyakrkwcpiz.supabase.co/storage/v1/object/public/camera-thumbs/jurere-internacional/1778440511020.webp","cachoeira":"https://nmfatqfyzgyakrkwcpiz.supabase.co/storage/v1/object/public/camera-thumbs/cachoeira-do-bom-jesus/1778547821446.webp","lagoinha":"https://nmfatqfyzgyakrkwcpiz.supabase.co/storage/v1/object/public/camera-thumbs/lagoinha-do-norte/1786058332935.webp","ingleses":"https://nmfatqfyzgyakrkwcpiz.supabase.co/storage/v1/object/public/camera-thumbs/praia-ingleses/1781227646841.webp","santinho":"https://nmfatqfyzgyakrkwcpiz.supabase.co/storage/v1/object/public/camera-thumbs/praia-do-santinho/1781830666480.webp","barra":"https://nmfatqfyzgyakrkwcpiz.supabase.co/storage/v1/object/public/camera-thumbs/barra-da-lagoa/1778442150976.webp","lagoa":"https://nmfatqfyzgyakrkwcpiz.supabase.co/storage/v1/object/public/camera-thumbs/rendeiras---lagoa-da-conceicao/1785419683705.webp","campeche":"https://nmfatqfyzgyakrkwcpiz.supabase.co/storage/v1/object/public/camera-thumbs/campeche/1778856059540.webp","santoantonio":"https://nmfatqfyzgyakrkwcpiz.supabase.co/storage/v1/object/public/camera-thumbs/santo-antonio-de-lisboa/1781489002879.webp","beiramar":"https://nmfatqfyzgyakrkwcpiz.supabase.co/storage/v1/object/public/camera-thumbs/trapiche-beira-mar-norte/1778439581559.webp"};
 const viewer=document.createElement('dialog');
 viewer.className='camViewer';
 viewer.setAttribute('aria-label','Ver cámara');
@@ -140,7 +151,8 @@ $('beachList').addEventListener('click',e=>{
  const play=e.target.closest('button[data-watch]');
  if(!play)return;
  const [url,name]=cams[play.dataset.watch];
- viewer.innerHTML='<div><b>'+name+'</b><button aria-label="Cerrar cámara">×</button></div><iframe title="Cámara de '+name+'" allowfullscreen allow="fullscreen; autoplay" src="'+url+'"></iframe><a href="'+url+'" target="_blank" rel="noopener">Abrir en MaaxCam ↗</a>';
+ const provider=play.dataset.watch==='joaquina'?'De Olho no Mar':'MaaxCam';
+ viewer.innerHTML='<div><b>'+name+'</b><button aria-label="Cerrar cámara">×</button></div><iframe title="Cámara de '+name+'" allowfullscreen allow="fullscreen; autoplay" src="'+url+'"></iframe><a href="'+url+'" target="_blank" rel="noopener">Abrir en '+provider+' ↗</a>';
  viewer.querySelector('button').onclick=()=>viewer.close();
  viewer.showModal();
 });
@@ -153,15 +165,15 @@ function beachCover(i){
  '<button class="saveBeach" data-idx="'+i+'" aria-label="Favorita, '+n+'" aria-pressed="'+saved.has(n)+'">'+icon('heart')+'</button></div>';
 }
 function liveLink(c,own){
- const [url,name]=cams[c],embed=url.includes('maaxcam.com.br'),tag=embed?'button':'a';
- return '<'+tag+' class="watchStrip" '+(embed?'data-watch="'+c+'"':'target="_blank" rel="noopener" href="'+url+'"')+'>'+
- '<span class="mini">'+(!own&&thumbs[c]?'<img loading="lazy" alt="" src="'+thumbs[c]+'">':'')+'<i>▶</i></span><span><b>'+(own?'Ver cámara':'Cámara cercana')+'</b><small>'+name+'</small></span></'+tag+'>';
+ if(paidCams[c])return '<a class="watchStrip" href="https://wavesnow.com.br/pico/'+paidCams[c]+'/" target="_blank" rel="noopener noreferrer"><span><b>WavesNow ↗</b><small>Con suscripción</small></span></a>';
+ if(!own||!cams[c])return '<span class="noCam">'+icon('cam')+'Sin cámara verificada</span>';
+ const name=cams[c][1];
+ return '<button class="watchStrip" data-watch="'+c+'"><span class="mini"><i>▶</i></span><span><b>Ver cámara</b><small>'+name+'</small></span></button>';
 }
-
 $('beachList').addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
 
 function tarjeta(i){
- const [n,,,,desc,,c,propia]=playas[i],d=data?.[i],[url,camNombre]=cams[c];
+ const [n,,,,desc,,c,propia]=playas[i],d=data?.[i];
  const destination=encodeURIComponent(n+', Florianópolis, Santa Catarina, Brasil');
  const metric=(key,title,v,unit,dec=0)=>'<span>'+icon(key)+'<b>'+(Number.isFinite(v)?num(v,dec)+unit:'—')+'</b><em>'+title+'</em></span>';
  return '<article class="beach">'+beachCover(i)+
@@ -173,7 +185,7 @@ function tarjeta(i){
 
 let userMoved=false; for(const type of ['wheel','touchmove','keydown'])window.addEventListener(type,()=>{userMoved=true},{passive:true}); function showBeach(name){userMoved=false;
  const card=[...$('beachList').querySelectorAll('.beach')].find(c=>c.querySelector('h2').textContent===name);
- if(!card)return;if(onlySaved){onlySaved=false;filterCoast()}
+ if(!card)return;if(card.hidden)clearCoast()
  card.closest('details').open=true;
  card.tabIndex=-1;
  card.focus({preventScroll:true});
