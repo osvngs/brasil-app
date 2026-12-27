@@ -2,7 +2,8 @@
 (()=>{
 const $=id=>document.getElementById(id);
 // Cámaras públicas verificadas (diciembre 2026). Algunas pueden estar fuera de línea.
-const paidCams={brava:'brava-florianopolis',morro:'morro-das-pedras',armacao:'armacao'};
+// Sin cámara gratis propia: [cámara gratis más cercana, distancia aproximada en km].
+const nearCams={brava:['lagoinha',1],morro:['campeche',5],armacao:['campeche',8]};
 const cams={
 jurere:['https://maaxcam.com.br/camera/jurere-internacional','Jurerê Internacional'],
 cachoeira:['https://maaxcam.com.br/camera/cachoeira-do-bom-jesus','Cachoeira do Bom Jesus'],
@@ -121,7 +122,7 @@ function filterCoast(){
   let total=0;
   zone.querySelectorAll('.beach').forEach(card=>{
    const [name,,,z,desc,,key,own]=playas[card.querySelector('.saveBeach').dataset.idx];
-   const tags={surf:/surf|olas/i.test(desc),family:/familiar|niños/i.test(desc),walk:/sendero|caminando/i.test(desc),cam:!!own,paid:!!paidCams[key],lake:/laguna/i.test(desc)};
+   const tags={surf:/surf|olas/i.test(desc),family:/familiar|niños/i.test(desc),walk:/sendero|caminando/i.test(desc),cam:!!own,lake:/laguna/i.test(desc)};
    card.hidden=(onlySaved&&!saved.has(name))||!norm(name+' '+zonas[z].split(' ').slice(1).join(' ')).includes(q)||(type&&!tags[type]);
    if(!card.hidden)total++;
   });
@@ -152,7 +153,7 @@ $('beachList').addEventListener('click',e=>{
  if(!play)return;
  const [url,name]=cams[play.dataset.watch];
  const provider=play.dataset.watch==='joaquina'?'De Olho no Mar':'MaaxCam';
- viewer.innerHTML='<div><b>'+name+'</b><button aria-label="Cerrar cámara">×</button></div><iframe title="Cámara de '+name+'" allowfullscreen allow="fullscreen; autoplay" src="'+url+'"></iframe><a href="'+url+'" target="_blank" rel="noopener">Abrir en '+provider+' ↗</a>';
+ viewer.innerHTML='<div><b>'+name+(play.dataset.near?' · No es la playa exacta':'')+'</b><button aria-label="Cerrar cámara">×</button></div><iframe title="Cámara de '+name+'" allowfullscreen allow="fullscreen; autoplay" src="'+url+'"></iframe><a href="'+url+'" target="_blank" rel="noopener">Abrir en '+provider+' ↗</a>';
  viewer.querySelector('button').onclick=()=>viewer.close();
  viewer.showModal();
 });
@@ -165,7 +166,10 @@ function beachCover(i){
  '<button class="saveBeach" data-idx="'+i+'" aria-label="Favorita, '+n+'" aria-pressed="'+saved.has(n)+'">'+icon('heart')+'</button></div>';
 }
 function liveLink(c,own){
- if(paidCams[c])return '<a class="watchStrip" href="https://wavesnow.com.br/pico/'+paidCams[c]+'/" target="_blank" rel="noopener noreferrer"><span><b>WavesNow ↗</b><small>Con suscripción</small></span></a>';
+ if(nearCams[c]){
+  const [near,km]=nearCams[c];
+  return '<button class="watchStrip" data-watch="'+near+'" data-near="1"><span class="mini"><i>▶</i></span><span><b>Cámara cercana</b><small>'+cams[near][1]+', a unos '+km+' km. No es la exacta</small></span></button>';
+ }
  if(!own||!cams[c])return '<span class="noCam">'+icon('cam')+'Sin cámara pública</span>';
  const name=cams[c][1];
  return '<button class="watchStrip" data-watch="'+c+'"><span class="mini"><i>▶</i></span><span><b>Ver cámara</b><small>'+name+'</small></span></button>';
