@@ -2,8 +2,8 @@
 (()=>{
 const $=id=>document.getElementById(id);
 // Cámaras públicas verificadas (diciembre 2026). Algunas pueden estar fuera de línea.
-// Sin cámara gratis propia: [cámara gratis más cercana, distancia aproximada en km].
-const nearCams={brava:['lagoinha',1],morro:['campeche',5],armacao:['campeche',8]};
+// Suelen estar fuera de línea: no se ofrecen como cámara cercana de otra playa.
+const flakyCams=['santinho','santoantonio'];
 const cams={
 jurere:['https://maaxcam.com.br/camera/jurere-internacional','Jurerê Internacional'],
 cachoeira:['https://maaxcam.com.br/camera/cachoeira-do-bom-jesus','Cachoeira do Bom Jesus'],
@@ -165,25 +165,32 @@ function beachCover(i){
  '<div class="caption"><span>'+zonas[zone].split(' ').slice(1).join(' ')+'  /  FLORIPA</span><h2>'+n+'</h2><small>'+desc+'</small></div>'+
  '<button class="saveBeach" data-idx="'+i+'" aria-label="Favorita, '+n+'" aria-pressed="'+saved.has(n)+'">'+icon('heart')+'</button></div>';
 }
-function liveLink(c,own){
- if(nearCams[c]){
-  const [near,km]=nearCams[c];
-  return '<button class="watchStrip" data-watch="'+near+'" data-near="1"><span class="mini"><i>▶</i></span><span><b>Cámara cercana</b><small>'+cams[near][1]+', a unos '+km+' km. No es la exacta</small></span></button>';
+// Cámara gratis más cercana en línea recta: [clave, km].
+function nearestCam(i){
+ const [,lat,lon]=playas[i],rad=Math.PI/180;
+ return playas.filter(p=>p[7]&&cams[p[6]]&&!flakyCams.includes(p[6]))
+  .map(p=>[p[6],111.2*Math.hypot(p[1]-lat,(p[2]-lon)*Math.cos(lat*rad))])
+  .sort((a,b)=>a[1]-b[1])[0];
+}
+function liveLink(i){
+ const [,,,,,,c,own]=playas[i];
+ if(!own||!cams[c]){
+  const [near,km]=nearestCam(i);
+  return '<button class="watchStrip" data-watch="'+near+'" data-near="1"><span class="mini"><i>▶</i></span><span><b>Cámara cercana</b><small>'+cams[near][1]+', a unos '+Math.max(1,Math.round(km))+' km. No es la exacta</small></span></button>';
  }
- if(!own||!cams[c])return '<span class="noCam">'+icon('cam')+'Sin cámara pública</span>';
  const name=cams[c][1];
  return '<button class="watchStrip" data-watch="'+c+'"><span class="mini"><i>▶</i></span><span><b>Ver cámara</b><small>'+name+'</small></span></button>';
 }
 $('beachList').addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
 
 function tarjeta(i){
- const [n,,,,desc,,c,propia]=playas[i],d=data?.[i];
+ const [n,,,,desc]=playas[i],d=data?.[i];
  const destination=encodeURIComponent(n+', Florianópolis, Santa Catarina, Brasil');
  const metric=(key,title,v,unit,dec=0)=>'<span>'+icon(key)+'<b>'+(Number.isFinite(v)?num(v,dec)+unit:'—')+'</b><em>'+title+'</em></span>';
  return '<article class="beach">'+beachCover(i)+
  (aptitud(i)||'<div class="apt sin">Sin datos de calidad del agua</div>')+
  '<div class="stats">'+metric('wave','Olas',d?.sea.wave_height,' m',1)+metric('drop','Agua',d?.sea.sea_surface_temperature,'°')+metric('temp','Aire',d?.air.temperature_2m,'°')+metric('wind','Viento',d?.air.wind_speed_10m,' km/h')+metric('sun','UV',d?.air.uv_index,'')+'</div>'+
- '<div class="beachLinks">'+liveLink(c,propia)+'<a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;destination='+destination+'">'+icon('route')+'Cómo llegar</a></div>'+
+ '<div class="beachLinks">'+liveLink(i)+'<a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;destination='+destination+'">'+icon('route')+'Cómo llegar</a></div>'+
  '</article>';
 }
 
