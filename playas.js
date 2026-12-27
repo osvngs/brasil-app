@@ -166,7 +166,7 @@ function beachCover(i){
 }
 function liveLink(c,own){
  if(paidCams[c])return '<a class="watchStrip" href="https://wavesnow.com.br/pico/'+paidCams[c]+'/" target="_blank" rel="noopener noreferrer"><span><b>WavesNow ↗</b><small>Con suscripción</small></span></a>';
- if(!own||!cams[c])return '<span class="noCam">'+icon('cam')+'Sin cámara verificada</span>';
+ if(!own||!cams[c])return '<span class="noCam">'+icon('cam')+'Sin cámara pública</span>';
  const name=cams[c][1];
  return '<button class="watchStrip" data-watch="'+c+'"><span class="mini"><i>▶</i></span><span><b>Ver cámara</b><small>'+name+'</small></span></button>';
 }
