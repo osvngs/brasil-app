@@ -6,7 +6,7 @@ req = urllib.request.Request(URL, headers={"User-Agent": "brasil-app (uso person
 with urllib.request.urlopen(req, timeout=60) as r:
     pontos = json.load(r)
 floripa = [
-    {k: p.get(k) for k in ("PONTO_NOME", "BALNEARIO", "LOCALIZACAO", "CONDICAO", "ULTIMA_COLETA")}
+    {k: p.get(k) for k in ("PONTO_NOME", "BALNEARIO", "LOCALIZACAO", "CONDICAO", "ULTIMA_COLETA", "LATITUDE", "LONGITUDE")}
     for p in pontos if "FLORIAN" in str(p.get("MUNICIPIO", "")).upper()
 ]
 if not floripa:
