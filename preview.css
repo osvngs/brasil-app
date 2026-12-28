@@ -366,3 +366,35 @@ body[data-view=guide] h1{display:none}
 header img{width:38px;height:38px;border-radius:0;object-fit:contain}
 
 #offline{display:block;margin:12px 5px;color:var(--muted);font-size:12px}
+
+/* Mapa de playas */
+#coastView{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:12px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+#coastView[hidden]{display:none}
+#coastView button{min-height:40px;padding:0;border:0;border-radius:12px;background:none;color:var(--muted);font-size:14px;font-weight:650}
+#coastView button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+#coastMapBox{--ok:#0f7a4b;--parcial:#ffc53d;--no:#c4302b;--sin:#5d6f78}
+#mapKey{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+#mapKey button{display:flex;align-items:center;gap:7px;min-height:40px;padding:4px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font-size:13px;font-weight:500;text-align:left}
+#mapKey button b{margin-left:auto}
+#mapKey button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#mapKey i{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;color:#fff;font:700 13px/1 "Segoe UI",sans-serif}
+#mapKey .ok,.coastPin.ok span{background:var(--ok)}
+#mapKey .parcial,.coastPin.parcial span{background:var(--parcial);color:#3b2a00}
+#mapKey .no,.coastPin.no span{background:var(--no)}
+#mapKey .sin,.coastPin.sin span{background:var(--sin)}
+#coastMap{height:min(58vh,480px);min-height:320px;border-radius:22px;overflow:hidden;background:#aad3df;isolation:isolate;font-family:inherit}
+#coastMap .leaflet-control-zoom a{width:40px;height:40px;line-height:40px;color:#123d39;background:#fff}
+.coastPin{display:grid;place-items:center}
+.coastPin span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 5px #0007;color:#fff;font:700 14px/1 "Segoe UI",sans-serif}
+.coastPin.chosen span{width:34px;height:34px;font-size:18px;border-width:3px}
+.coastOutline{fill:#e9efdf;fill-opacity:1;stroke:#7fa08c}
+.samplePoint{stroke:#fff;fill-opacity:1}.samplePoint.ok{fill:var(--ok)}.samplePoint.no{fill:var(--no)}
+[data-theme=dark] #coastMap .leaflet-tile-pane{filter:brightness(.72) saturate(.8)}
+#mapNote{font-size:12px;color:var(--muted);margin:8px 2px 0}
+.mapHint{text-align:center;color:var(--muted);font-size:14px;margin:14px 0}
+#mapCard .mapBeach{margin:12px 0;padding:16px;border-radius:22px}
+.mapBeach .line{align-items:flex-start}
+.mapBeach h2{margin:0;font-size:21px;letter-spacing:-.6px}
+.mapBeach .closeMap{flex:none;width:40px;min-height:40px;padding:0;margin:-6px -8px 0 0;border:0;background:none;color:var(--muted);font-size:26px}
+.mapBeach .beachLinks{margin-top:12px}
+.mapBeach .seeBeach{flex:1;min-height:44px;padding:0;border:0;border-radius:12px;background:var(--bg);color:var(--accent);font-size:13px;font-weight:650}

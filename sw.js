@@ -1,10 +1,11 @@
 'use strict';
 // Cambiar versión al modificar los recursos de la interfaz.
 const prefix = 'brasil-app:' + self.registration.scope + ':';
-const version = prefix + 'v8';
+const version = prefix + 'v9';
 const assets = ['index.html','style.css','app.js','frases.js','respuestas.js',
   'pronunciar.js','translator.js','guia.js','playas.js','manifest.json',
-  'icono-brasil.png','preview.js','preview.css','idioma.js','guide-ui.js','costa.svg'];
+  'icono-brasil.png','preview.js','preview.css','idioma.js','guide-ui.js','costa.svg',
+  'mapa.js','vendor/leaflet.js','vendor/leaflet.css'];
 const urls = assets.map(file => new URL(file, self.registration.scope).href);
 
 self.addEventListener('install', event => {

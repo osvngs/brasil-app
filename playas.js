@@ -41,7 +41,7 @@ const playas=[
 ['Campeche',-27.680,-48.478,2,'Olas, vista a la isla','campeche','campeche',1],
 ['Morro das Pedras',-27.716,-48.505,2,'Olas fuertes, poco baño','morro das pedras','morro',0],
 ['Armação',-27.747,-48.505,2,'Pescadores, barcos a Ilha do Campeche','armacao do pantano do sul','armacao',0],
-['Matadeiro',-27.755,-48.497,2,'Pequeña, se llega caminando','matadouro',null,0],
+['Matadeiro',-27.755,-48.497,2,'Pequeña, se llega caminando','matadeiro',null,0],
 ['Lagoinha do Leste',-27.775,-48.487,2,'Paradisíaca, solo por sendero','lagoinha do leste',null,0],
 ['Pântano do Sul',-27.780,-48.508,2,'Pescadores y mariscos','pantano do sul',null,0],
 ['Solidão',-27.796,-48.530,2,'Tranquila y aislada','solidao',null,0],
@@ -67,16 +67,32 @@ let data=null,at=0,loading=false,agua=null;
 const norm=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ').trim();
 const lugar=s=>norm(s).replace(/^praia (d[aeo]s? )?/,'');
 const fecha=d=>d?new Date(d+'T12:00:00').toLocaleDateString('es-CL',{day:'numeric',month:'short'}):'';
-function aptitud(i){
-if(!agua)return '';
-const ps=agua.filter(p=>lugar(p.BALNEARIO)===playas[i][5]&&/^(im)?proprio$/.test(norm(p.CONDICAO)));
-if(!ps.length)return '<div class="apt sin">Sin mediciones del IMA</div>';
+// Resumen del IMA para una playa: ok, parcial (algún punto no apto), no o sin (sin medición vigente).
+function estadoAgua(i){
+const ps=(agua||[]).filter(p=>lugar(p.BALNEARIO)===playas[i][5]&&/^(im)?proprio$/.test(norm(p.CONDICAO)));
 const malos=ps.filter(p=>norm(p.CONDICAO)==='improprio');
-const ult=ps.map(p=>p.ULTIMA_COLETA).filter(Boolean).sort().pop();
-const cls=!malos.length?'ok':malos.length===ps.length?'no':'parcial';
-const txt=!malos.length?'Agua apta según IMA':malos.length===ps.length?'Agua no apta según IMA':'Agua no apta en '+malos.length+' de '+ps.length+' puntos';
-return '<div class="apt '+cls+'"><b>'+txt+'</b><small>'+ps.length+' punto'+(ps.length>1?'s':'')+' medido'+(ps.length>1?'s':'')+(ult?' · muestra del '+fecha(ult):'')+'</small>'+(malos.length&&malos.length<ps.length?'<small>Evita: '+malos.map(p=>esc(p.LOCALIZACAO||p.PONTO_NOME)).join('; ')+'</small>':'')+'</div>';
+const cls=!ps.length?'sin':!malos.length?'ok':malos.length===ps.length?'no':'parcial';
+const txt={sin:agua?'Sin mediciones del IMA':'Sin datos de calidad del agua',ok:'Agua apta según IMA',no:'Agua no apta según IMA',parcial:'Agua no apta en '+malos.length+' de '+ps.length+' puntos'}[cls];
+return {cls,txt,ps,malos};
 }
+function aptitud(i){
+const {cls,txt,ps,malos}=estadoAgua(i);
+if(cls==='sin')return '<div class="apt sin">'+txt+'</div>';
+const ult=ps.map(p=>p.ULTIMA_COLETA).filter(Boolean).sort().pop();
+return '<div class="apt '+cls+'"><b>'+txt+'</b><small>'+ps.length+' punto'+(ps.length>1?'s':'')+' medido'+(ps.length>1?'s':'')+(ult?' · muestra del '+fecha(ult):'')+'</small>'+(cls==='parcial'?'<small>Evita: '+malos.map(p=>esc(p.LOCALIZACAO||p.PONTO_NOME)).join('; ')+'</small>':'')+'</div>';
+}
+const posicion=p=>{const c=[parseFloat(p.LATITUDE),parseFloat(p.LONGITUDE)];return c.every(Number.isFinite)?c:null};
+// Ubicación en el mapa: el punto de muestreo más central; sin mediciones, la coordenada de la lista.
+function ubicacion(i){
+const cs=estadoAgua(i).ps.map(posicion).filter(Boolean);
+if(!cs.length)return [playas[i][1],playas[i][2]];
+const suma=c=>cs.reduce((t,o)=>t+Math.hypot(o[0]-c[0],o[1]-c[1]),0);
+return cs.reduce((a,b)=>suma(b)<suma(a)?b:a);
+}
+const ruta=i=>'https://www.google.com/maps/dir/?api=1&amp;destination='+encodeURIComponent(playas[i][0]+', Florianópolis, Santa Catarina, Brasil');
+let visibles=new Set();
+window.coast={playas,zonas,esc,place:ubicacion,badge:aptitud,route:ruta,shown:()=>visibles,
+water:i=>{const e=estadoAgua(i);return {cls:e.cls,txt:e.txt,puntos:e.ps.map(p=>({pos:posicion(p),malo:e.malos.includes(p),donde:p.LOCALIZACAO||p.PONTO_NOME}))}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function cargarAgua(){
 const intentos=[['data/balneabilidade.json',j=>j.pontos],['https://balneabilidade.ima.sc.gov.br/relatorio/mapa',l=>l.filter(p=>norm(p.MUNICIPIO).includes('florian'))]];
@@ -116,15 +132,17 @@ $('clearCoast').onclick=clearCoast;
 function filterCoast(){
  const q=norm(search.value),type=kind.value;
  let matches=0;
+ visibles=new Set();
  $('clearCoast').hidden=!q&&!type&&!onlySaved;
  countSaved();
  document.querySelectorAll('#beachList .zona').forEach(zone=>{
   let total=0;
   zone.querySelectorAll('.beach').forEach(card=>{
-   const [name,,,z,desc,,key,own]=playas[card.querySelector('.saveBeach').dataset.idx];
+   const idx=Number(card.querySelector('.saveBeach').dataset.idx);
+   const [name,,,z,desc,,key,own]=playas[idx];
    const tags={surf:/surf|olas/i.test(desc),family:/familiar|niños/i.test(desc),walk:/sendero|caminando/i.test(desc),cam:!!own,lake:/laguna/i.test(desc)};
    card.hidden=(onlySaved&&!saved.has(name))||!norm(name+' '+zonas[z].split(' ').slice(1).join(' ')).includes(q)||(type&&!tags[type]);
-   if(!card.hidden)total++;
+   if(!card.hidden){total++;visibles.add(idx)}
   });
   zone.hidden=!total;
   zone.querySelector('.count').textContent=total;
@@ -132,6 +150,7 @@ function filterCoast(){
  });
  $('emptySaved').hidden=matches>0;
  $('emptySaved').textContent=onlySaved&&!saved.size?'Toca el corazón de una playa para guardarla aquí.':'No hay playas con esos filtros. Prueba con otra zona o pulsa Limpiar.';
+ window.paintMap?.();
 }
 $('savedOnly').onclick=()=>{onlySaved=true;filterCoast()};
 $('allCoast').onclick=()=>{onlySaved=false;filterCoast()};
@@ -185,12 +204,11 @@ $('beachList').addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target
 
 function tarjeta(i){
  const [n,,,,desc]=playas[i],d=data?.[i];
- const destination=encodeURIComponent(n+', Florianópolis, Santa Catarina, Brasil');
  const metric=(key,title,v,unit,dec=0)=>'<span>'+icon(key)+'<b>'+(Number.isFinite(v)?num(v,dec)+unit:'—')+'</b><em>'+title+'</em></span>';
  return '<article class="beach">'+beachCover(i)+
- (aptitud(i)||'<div class="apt sin">Sin datos de calidad del agua</div>')+
+ aptitud(i)+
  '<div class="stats">'+metric('wave','Olas',d?.sea.wave_height,' m',1)+metric('drop','Agua',d?.sea.sea_surface_temperature,'°')+metric('temp','Aire',d?.air.temperature_2m,'°')+metric('wind','Viento',d?.air.wind_speed_10m,' km/h')+metric('sun','UV',d?.air.uv_index,'')+'</div>'+
- '<div class="beachLinks">'+liveLink(i)+'<a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;destination='+destination+'">'+icon('route')+'Cómo llegar</a></div>'+
+ '<div class="beachLinks">'+liveLink(i)+'<a target="_blank" rel="noopener noreferrer" href="'+ruta(i)+'">'+icon('route')+'Cómo llegar</a></div>'+
  '</article>';
 }
 
