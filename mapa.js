@@ -50,7 +50,7 @@ function detail(){
  dots.clearLayers();
  const box=$('mapCard');
  if(chosen<0){box.innerHTML='<p class="mapHint">Toca un punto para ver la playa.</p>';return}
- for(const s of coast.water(chosen).puntos){
+ for(const s of coast.water(chosen).puntos.sort((a,b)=>a.malo-b.malo)){
   if(s.pos)L.circleMarker(s.pos,{radius:7,weight:2,className:'samplePoint '+(s.malo?'no':'ok')}).bindTooltip(coast.esc(s.donde)).addTo(dots);
  }
  const [name,,,z,desc]=coast.playas[chosen];
@@ -64,6 +64,7 @@ function choose(i){
  if(i<0)return;
  const spots=[coast.place(i),...coast.water(i).puntos.map(s=>s.pos).filter(Boolean)];
  map.fitBounds(L.latLngBounds(spots),{padding:[50,50],maxZoom:Math.max(14,Math.min(map.getZoom(),16))});
+ $('mapCard').scrollIntoView({block:'end',behavior:'smooth'});
 }
 $('mapKey').onclick=e=>{
  const b=e.target.closest('button');if(!b)return;

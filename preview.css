@@ -373,7 +373,9 @@ header img{width:38px;height:38px;border-radius:0;object-fit:contain}
 #coastView button{min-height:40px;padding:0;border:0;border-radius:12px;background:none;color:var(--muted);font-size:14px;font-weight:650}
 #coastView button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
 #coastMapBox{--ok:#0f7a4b;--parcial:#ffc53d;--no:#c4302b;--sin:#5d6f78}
-#mapKey{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+#mapCard{scroll-margin-bottom:95px}
+.mapBeach .beachLinks>*{flex:1 1 0!important;border-radius:12px!important;font-size:14px!important}
+#mapKey{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
 #mapKey button{display:flex;align-items:center;gap:7px;min-height:40px;padding:4px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font-size:13px;font-weight:500;text-align:left}
 #mapKey button b{margin-left:auto}
 #mapKey button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
@@ -382,7 +384,7 @@ header img{width:38px;height:38px;border-radius:0;object-fit:contain}
 #mapKey .parcial,.coastPin.parcial span{background:var(--parcial);color:#3b2a00}
 #mapKey .no,.coastPin.no span{background:var(--no)}
 #mapKey .sin,.coastPin.sin span{background:var(--sin)}
-#coastMap{height:min(58vh,480px);min-height:320px;border-radius:22px;overflow:hidden;background:#aad3df;isolation:isolate;font-family:inherit}
+#coastMap{height:min(52vh,460px);min-height:300px;border-radius:22px;overflow:hidden;background:#aad3df;isolation:isolate;font-family:inherit}
 #coastMap .leaflet-control-zoom a{width:40px;height:40px;line-height:40px;color:#123d39;background:#fff}
 .coastPin{display:grid;place-items:center}
 .coastPin span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 5px #0007;color:#fff;font:700 14px/1 "Segoe UI",sans-serif}

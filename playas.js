@@ -82,18 +82,16 @@ const ult=ps.map(p=>p.ULTIMA_COLETA).filter(Boolean).sort().pop();
 return '<div class="apt '+cls+'"><b>'+txt+'</b><small>'+ps.length+' punto'+(ps.length>1?'s':'')+' medido'+(ps.length>1?'s':'')+(ult?' · muestra del '+fecha(ult):'')+'</small>'+(cls==='parcial'?'<small>Evita: '+malos.map(p=>esc(p.LOCALIZACAO||p.PONTO_NOME)).join('; ')+'</small>':'')+'</div>';
 }
 const posicion=p=>{const c=[parseFloat(p.LATITUDE),parseFloat(p.LONGITUDE)];return c.every(Number.isFinite)?c:null};
-// Ubicación en el mapa: el punto de muestreo más central; sin mediciones, la coordenada de la lista.
+// Ubicación en el mapa: el punto de muestreo más cercano a la coordenada de la lista, o esa coordenada si no hay mediciones.
 function ubicacion(i){
-const cs=estadoAgua(i).ps.map(posicion).filter(Boolean);
-if(!cs.length)return [playas[i][1],playas[i][2]];
-const suma=c=>cs.reduce((t,o)=>t+Math.hypot(o[0]-c[0],o[1]-c[1]),0);
-return cs.reduce((a,b)=>suma(b)<suma(a)?b:a);
+const base=[playas[i][1],playas[i][2]],lejos=c=>Math.hypot(c[0]-base[0],c[1]-base[1]);
+return estadoAgua(i).ps.map(posicion).filter(Boolean).sort((a,b)=>lejos(a)-lejos(b))[0]||base;
 }
 const ruta=i=>'https://www.google.com/maps/dir/?api=1&amp;destination='+encodeURIComponent(playas[i][0]+', Florianópolis, Santa Catarina, Brasil');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let visibles=new Set();
 window.coast={playas,zonas,esc,place:ubicacion,badge:aptitud,route:ruta,shown:()=>visibles,
 water:i=>{const e=estadoAgua(i);return {cls:e.cls,txt:e.txt,puntos:e.ps.map(p=>({pos:posicion(p),malo:e.malos.includes(p),donde:p.LOCALIZACAO||p.PONTO_NOME}))}}};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function cargarAgua(){
 const intentos=[['data/balneabilidade.json',j=>j.pontos],['https://balneabilidade.ima.sc.gov.br/relatorio/mapa',l=>l.filter(p=>norm(p.MUNICIPIO).includes('florian'))]];
 for(const [url,pick] of intentos){
